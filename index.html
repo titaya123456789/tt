@@ -1,42 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#153461">
-<link rel="apple-touch-icon" href="img/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PillCounter">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Pill Counter</title>
-    <link rel="stylesheet" href="Home.css">
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=home.html">
+  <title>Redirecting...</title>
 </head>
-
 <body>
-
-    <main class="home-container">
-
-        <!-- Logo -->
-        <div class="logo">
-            <img src="img/logo.png" alt="Pill Logo">
-        </div>
-
-        <!-- App Name -->
-        <h1>
-            Smart<br>
-            Pill Counter
-        </h1>
-
-    </main>
-
-    <script>
-        // Home → Splash (อัตโนมัติ)
-        setTimeout(() => location.replace("splash.html"), 3000);
-    </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
-  }
-</script>
+  <script>location.replace('home.html');</script>
 </body>
 </html>
