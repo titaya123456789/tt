@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Counting Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="counting.css">
+</head>
+<body>
+  <main class="screen">
+
+    <!-- แถวบน: Back + Settings -->
+    <div class="topbar band">
+      <button class="back" aria-label="Back" onclick="history.back()">
+        <svg viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg>
+      </button>
+
+      <a class="gear-btn" href="setting.html" aria-label="Settings">
+        <img src="img/setting.png" alt="">
+      </a>
+    </div>
+
+    <h1 class="title">Select Counting Mode</h1>
+
+    <section class="modes" aria-label="Counting modes">
+
+      <!-- Real-Time Camera Counting -->
+      <article class="mode" data-mode="realtime">
+        <span class="ico"><img src="img/camera%20icon.png" alt=""></span>
+        <div class="txt">
+          <b>Real-Time<br>Camera Counting</b>
+          <small>Detect and count pills in real time.</small>
+        </div>
+        <button type="button" class="pick" aria-pressed="false" aria-label="Select Real-Time Camera Counting">
+          <svg viewBox="0 0 12 18" aria-hidden="true"><path d="M2.5 2 9.5 9l-7 7"/></svg>
+        </button>
+      </article>
+
+      <!-- Photo Counting -->
+      <article class="mode" data-mode="photo">
+        <span class="ico"><img src="img/photo%20icon.png" alt=""></span>
+        <div class="txt">
+          <b>Photo Counting</b>
+          <small>Take a photo and count from the image.</small>
+        </div>
+        <button type="button" class="pick" aria-pressed="false" aria-label="Select Photo Counting">
+          <svg viewBox="0 0 12 18" aria-hidden="true"><path d="M2.5 2 9.5 9l-7 7"/></svg>
+        </button>
+      </article>
+
+      <!-- Counting History -->
+      <article class="mode" data-mode="history">
+        <span class="ico"><img src="img/counting%20icon.png" alt=""></span>
+        <div class="txt">
+          <b>Counting History</b>
+          <small>Keep track of your counting history and saved records.</small>
+        </div>
+        <button type="button" class="pick" aria-pressed="false" aria-label="Select Counting History">
+          <svg viewBox="0 0 12 18" aria-hidden="true"><path d="M2.5 2 9.5 9l-7 7"/></svg>
+        </button>
+      </article>
+
+    </section>
+
+    <p class="hint">Select a mode using its arrow to continue.</p>
+
+    <button type="button" class="next" id="next" disabled>Next</button>
+
+    <img class="waves" src="img/wave3.png" alt="">
+  </main>
+
+  <script>
+    // หน้าที่จะไปเมื่อกด Next (เปลี่ยนชื่อไฟล์ให้ตรงกับโปรเจกต์ได้)
+    const routes = {
+      realtime: 'realtime.html',
+      photo:    'photo-counting.html',
+      history:  'existing-patient.html'
+    };
+
+    let mode = null;
+    const next  = document.getElementById('next');
+    const cards = document.querySelectorAll('.mode');
+
+    // กดลูกศรเพื่อเลือกโหมด (เลือกได้ทีละโหมด)
+    cards.forEach(card => {
+      card.querySelector('.pick').onclick = () => {
+        mode = card.dataset.mode;
+        cards.forEach(c => {
+          const on = c === card;
+          c.classList.toggle('selected', on);
+          c.querySelector('.pick').setAttribute('aria-pressed', on);
+        });
+        next.disabled = false;
+      };
+    });
+
+    next.onclick = () => { if (mode) location.href = routes[mode]; };
+  </script>
+</body>
+</html>

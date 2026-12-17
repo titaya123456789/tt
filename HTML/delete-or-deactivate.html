@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+
+<title>Deactivate or delete account</title>
+
+<style>
+:root{
+    --navy:#153461;
+    --blue:#1e56a0;
+    --bg:#e5f7fc;
+    --white:#fff;
+    --tint:#bfeaf3;
+    --muted:rgba(21,52,97,.6)
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0
+}
+
+body{
+    font-family:"Inter","Noto Sans Thai","Sarabun",system-ui,-apple-system,sans-serif;
+    background:var(--navy);
+    color:var(--navy);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center
+}
+
+button,input{
+    font:inherit;
+    color:inherit
+}
+
+.round,.back{
+    flex:none;
+    width:44px;
+    height:44px;
+    border:0;
+    border-radius:50%;
+    cursor:pointer;
+    background:var(--white);
+    color:var(--blue);
+    display:grid;
+    place-items:center;
+    box-shadow:0 2px 8px rgba(21,52,97,.15);
+    transition:transform .15s
+}
+
+.round:active,.back:active{
+    transform:scale(.96)
+}
+
+.round svg,.back svg{
+    width:22px;
+    height:22px
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+    outline:3px solid var(--blue);
+    outline-offset:2px
+}
+
+.header{
+    flex:none;
+    display:grid;
+    grid-template-columns:54px 1fr 54px;
+    align-items:center;
+    column-gap:8px
+}
+
+.title{
+    font-size:28px;
+    font-weight:700;
+    text-align:center;
+    white-space:nowrap
+}
+
+.screen{
+    position:relative;
+    width:390px;
+    height:844px;
+    background:var(--bg);
+    border-radius:36px;
+    overflow:hidden;
+    padding:64px 20px 0;
+    box-shadow:0 20px 60px rgba(0,0,0,.35)
+}
+
+.header{
+    align-items:start
+}
+
+.title{
+    margin-top:10px;
+    font-size:23px;
+    line-height:1.25;
+    white-space:normal;
+    overflow-wrap:anywhere
+}
+
+.subtitle{
+    margin-top:12px;
+    text-align:center;
+    font-size:14px;
+    opacity:.7
+}
+
+.content{
+    margin-top:60px;
+    display:flex;
+    flex-direction:column;
+    gap:18px
+}
+
+.item{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    width:100%;
+    text-align:left
+}
+
+.icon{
+    flex:0 0 68px;
+    width:68px;
+    height:68px;
+    border-radius:50%;
+    display:grid;
+    place-items:center
+}
+
+.icon svg{
+    width:40px;
+    height:40px
+}
+
+.item h2{
+    font-size:18px;
+    font-weight:700;
+    line-height:1.3
+}
+
+.item p{
+    margin-top:6px;
+    font-size:14.5px;
+    line-height:1.45;
+    opacity:.75
+}
+
+.info{
+    padding:0 4px
+}
+
+.info .icon{
+    background:var(--white);
+    color:var(--blue)
+}
+
+.card{
+    border:0;
+    background:var(--white);
+    border-radius:22px;
+    padding:16px;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(21,52,97,.1);
+    transition:transform .15s
+}
+
+.card:active{
+    transform:scale(.985)
+}
+
+.deactivate .icon{
+    background:var(--bg);
+    color:var(--blue)
+}
+
+.delete .icon{
+    background:var(--navy);
+    color:var(--white)
+}
+
+.wave{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    width:100%;
+    height:auto;
+    display:block;
+    pointer-events:none
+}
+</style>
+
+<link rel="stylesheet" href="fit.css">
+</head>
+
+<body>
+
+<main class="screen">
+
+    <header class="header">
+
+        <button class="back"
+                type="button"
+                aria-label="Back"
+                onclick="location.href='account.html'">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.6"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="M15 5l-7 7 7 7"/>
+            </svg>
+
+        </button>
+
+        <h1 class="title">Deactivate or delete account</h1>
+
+        <span></span>
+
+    </header>
+
+    <p class="subtitle">
+        Deactivate or permanently erase your account
+    </p>
+
+    <section class="content">
+
+        <!-- Information -->
+        <div class="item info">
+
+            <span class="icon">
+
+                <svg viewBox="0 0 32 32"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M16 4.5L29 27H3L16 4.5z"/>
+                    <path d="M16 13v7"/>
+                    <circle cx="16" cy="23.3" r=".6" fill="currentColor"/>
+
+                </svg>
+
+            </span>
+
+            <div>
+                <h2>Delete or Deactivate?</h2>
+
+                <p>
+                    Choose to temporarily deactivate your access if you need a break,
+                    or permanently erase all your patient and account data from our system.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Deactivate Account -->
+        <button class="item card deactivate" type="button">
+
+            <span class="icon">
+
+                <svg viewBox="0 0 32 32"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="13" cy="9.5" r="5"/>
+                    <path d="M3.5 27c0-5.2 4.2-9 9.5-9 1.6 0 3 .3 4.3.9"/>
+                    <circle cx="23.5" cy="23.5" r="5"/>
+                    <path d="M20 27l7-7"/>
+
+                </svg>
+
+            </span>
+
+            <div>
+                <h2>Deactivate Account</h2>
+
+                <p>
+                    Temporarily disable your account.
+                    You can reactivate it anytime by logging back in.
+                    Your patient records remain safe.
+                </p>
+            </div>
+
+        </button>
+
+        <!-- Delete Account -->
+        <button class="item card delete" type="button">
+
+            <span class="icon">
+
+                <svg viewBox="0 0 32 32"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="13" cy="9.5" r="5"/>
+                    <path d="M3.5 27c0-5.2 4.2-9 9.5-9 1.6 0 3 .3 4.3.9"/>
+                    <path d="M20 25h9"/>
+
+                </svg>
+
+            </span>
+
+            <div>
+                <h2>Delete Account</h2>
+
+                <p>
+                    Permanently delete your profile, patient records,
+                    and history. This action cannot be undone.
+                </p>
+            </div>
+
+        </button>
+
+    </section>
+
+    <!-- Bottom Wave -->
+    <img class="wave"
+         src="img/wave3.png"
+         alt=""
+         aria-hidden="true">
+
+</main>
+
+</body>
+</html>

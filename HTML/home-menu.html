@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#153461"><link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PillCounter">
+<title>Home - Smart Pill Counter</title>
+<style>
+:root{--navy:#153461;--blue:#1e56a0;--bg:#e5f7fc;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:24px 0;background:#dde5ec}
+.app{position:relative;flex:none;width:390px;max-width:100%;height:844px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+h2{color:var(--navy);font-size:20px;margin-bottom:12px}
+.header{display:flex;justify-content:space-between;align-items:center;margin:18px 20px 10px;padding:16px 20px;background:var(--navy);color:var(--white);border-radius:22px;box-shadow:0 8px 18px rgba(21,52,97,.28)}
+.header h1{font-size:24px}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;cursor:pointer;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.icon-btn img{width:22px;height:22px;object-fit:contain}
+.patients{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 24px 0}
+.search{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 16px;background:var(--white);border-radius:99px;box-shadow:inset 0 3px 6px rgba(21,52,97,.25),0 1px 0 rgba(255,255,255,.9)}
+.search img{flex:none;width:22px;height:22px;object-fit:contain}
+.search input{width:100%;border:0;outline:0;background:transparent;font-size:16px;color:var(--navy)}
+.list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 10px 2px 0}
+.list::-webkit-scrollbar{width:6px}.list::-webkit-scrollbar-track{background:rgba(21,52,97,.08);border-radius:10px}.list::-webkit-scrollbar-thumb{background:#b0b8c1;border-radius:10px}
+.card{flex:none;display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;background:var(--white);border:1.5px solid var(--blue);border-radius:16px;color:var(--navy);font-weight:700;font-size:17px}
+.card i{font-style:normal;font-size:20px;padding-right:14px;border-right:1.5px solid var(--blue);line-height:24px}
+.card:hover{background:#d6f0fa}.card .pic{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;margin-right:14px}.card span{overflow-wrap:anywhere}
+.empty{padding:18px 0;text-align:center;color:rgba(21,52,97,.6);font-size:15px}
+hr{border:0;border-top:1.5px solid rgba(30,86,160,.25);margin:14px 24px 16px}
+.modes{padding:0 24px 86px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px;cursor:pointer;border:0;background:linear-gradient(180deg,var(--blue),var(--navy));color:var(--white);border-radius:20px;font-size:16px;font-weight:600;box-shadow:0 8px 18px rgba(21,52,97,.25)}
+.mode:active{transform:scale(.97)}.mode div{width:76px;height:76px;display:grid;place-items:center}.mode img{width:68px;height:68px;object-fit:contain}.mode[data-mode=photo] img{transform:translateY(6px)}
+.app::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:68px;pointer-events:none;background:url("img/wave3.png") no-repeat bottom/100% 100%}
+.backdrop{position:absolute;inset:0;z-index:5;background:rgba(21,52,97,.25)}
+.pop{position:absolute;top:108px;z-index:10;max-width:calc(100% - 40px);padding:12px;background:var(--white);color:var(--navy);border-radius:18px;box-shadow:0 14px 32px rgba(21,52,97,.3)}
+.pop::before{content:"";position:absolute;top:-7px;width:16px;height:16px;background:var(--white);transform:rotate(45deg)}
+#profileMenu{left:20px;width:290px}#profileMenu::before{left:33px}#settingMenu{right:20px;width:240px}#settingMenu::before{right:33px}
+.user{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border:1.5px solid var(--blue);border-radius:14px;text-decoration:none;color:inherit;cursor:pointer}.user:hover{background:#d6f0fa}
+.user .info{flex:1;min-width:0;overflow-wrap:anywhere}
+.user>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--white);color:var(--blue)}.avatar img{width:100%;height:100%;object-fit:cover}
+.user b{display:block;font-size:16px}.user span{font-size:13px}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 8px;cursor:pointer;border:0;background:none;color:var(--navy);font-size:15px;font-weight:600;text-align:left;text-decoration:none}
+.item+.item{border-top:1px solid var(--bg)}.item:hover{background:var(--bg)}
+.item svg,.avatar svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.avatar svg{width:30px;height:30px}
+.item span{flex:1}.logout{margin-top:10px;color:#b3261e}
+@media(max-width:430px){body{padding:0}.app{border-radius:0;box-shadow:none}}
+</style>
+<link rel="stylesheet" href="fit.css">
+</head><body>
+<div class="app" id="app">
+<header class="header"><button class="icon-btn" type="button" id="profileBtn" aria-expanded="false"><img src="img/human.png" alt="Profile"></button><h1>Home</h1><button class="icon-btn" type="button" id="settingBtn" aria-expanded="false"><img src="img/gear2.png" alt="Settings"></button></header>
+<section class="patients"><h2>Patients</h2>
+<label class="search"><img src="img/search.png" alt="Search"><input id="q" placeholder="Search Patient..."></label>
+<div class="list" id="list"></div></section>
+<hr>
+<section class="modes"><h2>Select Mode</h2><div class="grid">
+<button class="mode" data-mode="realtime"><div><img src="img/camera icon4.png" alt=""></div>Real-Time</button>
+<button class="mode" data-mode="photo"><div><img src="img/photo icon3.png" alt=""></div>Photo</button>
+</div></section>
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="pop" id="profileMenu" hidden>
+<a class="user" href="information.html"><div class="avatar" id="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg></div>
+<div class="info"><b id="userName">practitioner_dr</b><span id="userEmail">doctor@patientcare.com</span></div><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<button class="item logout" type="button" id="logout"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9"/></svg><span>Log Out</span></button>
+</div>
+<nav class="pop" id="settingMenu" hidden>
+<a class="item" href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/></svg><span>Account</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="item" href="preference.html"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 4v4M16 10v4M10 16v4"/></svg><span>Preference</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="item" href="about-us.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>About Us</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+</nav>
+</div>
+<script src="flow.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let patients=[];
+function loadPatients(){let v=[];try{v=JSON.parse(localStorage.getItem("spc_patients")||"[]")}catch{}patients=Array.isArray(v)?v:[]}
+loadPatients();
+const list=$("list"),q=$("q");
+const getName=p=>{if(!p)return"";const f=p.name||p.fullName||p.full_name||p.patientName;return f?String(f):`${p.firstName||p.first_name||""} ${p.lastName||p.last_name||""}`.trim()};
+function render(){
+  const words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const items=patients.filter(p=>{const hay=[getName(p),`${p.lastName||""} ${p.firstName||""}`,p.phone,p.id].join(" ").toLowerCase();return words.every(w=>hay.includes(w))});
+  list.innerHTML=items.length?items.map(p=>`<div class="card" role="button" tabindex="0" data-id="${esc(p.id)}">${p.photo?`<img class="pic" src="${esc(p.photo)}" alt="">`:"<i>👤</i>"}<span>${esc(getName(p)||"Unnamed patient")}</span></div>`).join(""):`<p class="empty">${patients.length?"No patient found":"No patients yet"}</p>`;
+}
+q.oninput=render;render();
+function openPatient(c){spcClearMode();location.href="existing-patient-detail.html?id="+encodeURIComponent(c.dataset.id)}
+list.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPatient(c)});
+list.addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPatient(c)}});
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{spcSetMode(b.dataset.mode);location.href="patient.html"});
+const defaultAvatar=$("avatar").innerHTML;
+function loadUser(){
+  let u={};try{u=JSON.parse(localStorage.getItem("spc_user"))||{}}catch{}
+  $("userName").textContent=u.username||u.name||"practitioner_dr";$("userEmail").textContent=u.email||"doctor@patientcare.com";$("avatar").innerHTML=defaultAvatar;
+  if(u.photo){const img=new Image();img.alt="";img.onload=()=>$("avatar").replaceChildren(img);img.src=u.photo}
+}
+loadUser();
+const menus={profileBtn:"profileMenu",settingBtn:"settingMenu"};
+function openMenu(btn){for(const[b,m]of Object.entries(menus)){$(m).hidden=b!==btn;$(b).setAttribute("aria-expanded",b===btn)}$("backdrop").hidden=!btn}
+for(const b in menus)$(b).onclick=()=>openMenu($(menus[b]).hidden?b:null);
+$("backdrop").onclick=()=>openMenu();
+addEventListener("keydown",e=>{if(e.key==="Escape")openMenu()});
+addEventListener("pageshow",()=>{openMenu();loadUser();loadPatients();render()});
+$("logout").onclick=()=>{try{localStorage.removeItem("spc_user");localStorage.removeItem("spc_selected_patient")}catch{}spcClearMode();location.replace("login.html")};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script></body></html>

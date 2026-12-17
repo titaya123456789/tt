@@ -1,0 +1,77 @@
+/* ใช้ร่วมกันทุกหน้า: ใส่เป็น CSS ตัวสุดท้ายใน <head> */
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0 !important; padding: 0 !important;
+  min-height: 100vh; min-height: 100dvh !important;
+  display: flex !important; justify-content: center; align-items: center;
+}
+
+/* กรอบหลักของทุกหน้า */
+body :is(.app, .screen, .login-container, .signup-container, .home-container, .patient-container, .newpatient-container) {
+  flex: 0 1 auto !important;
+  width: 100% !important; min-width: 0 !important; max-width: 430px !important;
+  height: 100vh; height: 100dvh !important; min-height: 0 !important; max-height: none !important;
+  margin: 0 auto !important;
+  overflow-x: hidden; overflow-y: auto;
+}
+@media (max-width: 430px) {
+  body :is(.app, .screen, .login-container, .signup-container, .home-container, .patient-container, .newpatient-container) {
+    border-radius: 0; box-shadow: none;
+  }
+}
+@media (min-width: 431px) {
+  body :is(.app, .screen, .login-container, .signup-container, .home-container, .patient-container, .newpatient-container) {
+    height: min(844px, 100dvh - 32px) !important;
+  }
+}
+body .status { display: none !important; }  /* แถบเวลาจำลอง */
+
+/* Information / Linked Account */
+body .screen:has(> .header) {
+  display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px 80px !important;
+}
+.screen:has(> .header) > * { flex-shrink: 0; }
+.screen:has(> .header) .list { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-top: 20px; padding-bottom: 8px; }
+.screen:has(> .header) .wave { height: 68px; }
+
+/* Home (เลือกผู้ป่วย/โหมด) */
+.app .patients { min-height: 190px; }
+
+/* Login / Sign Up */
+body :is(.login-container, .signup-container) { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px) !important; }
+
+/* เลือกประเภทผู้ป่วย */
+body .patient-container { padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px 80px !important; }
+.patient-container .card { height: auto; min-height: 190px; }
+
+/* เพิ่มผู้ป่วยใหม่ */
+body .newpatient-container { padding-bottom: 24px !important; }
+.newpatient-container .back-btn, .newpatient-container h1 { top: calc(env(safe-area-inset-top, 0px) + 20px); }
+.newpatient-container .avatar { margin-top: 80px; }
+.newpatient-container .patient-field, .newpatient-container .save-button { max-width: calc(100% - 40px); }
+
+/* จอเตี้ย: ย่อระยะห่าง */
+@media (max-height: 750px) {
+  .app .header { margin-top: 10px; padding: 10px 16px; }
+  .app .mode { padding: 10px; gap: 4px; }
+  .app .mode div { width: 48px; height: 48px; }
+  .app .mode img { width: 44px; height: 44px; }
+
+  body .login-container { padding-top: 16px !important; }
+  .login-container .logo { width: 72px; height: 72px; margin: 4px auto 10px; }
+  .login-container h1 { margin-bottom: 8px; }
+  .login-container .social-login { margin-bottom: 16px; }
+
+  .patient-container .subtitle { margin-top: 14px; }
+  .patient-container .cards { margin-top: 16px; gap: 14px; }
+  .patient-container .card { min-height: 0; padding: 16px; }
+
+  .newpatient-container .avatar { width: 110px; height: 110px; margin-top: 72px; }
+  .newpatient-container .lead { margin-top: 10px; }
+  .newpatient-container #patientForm { margin-top: 14px; }
+  .newpatient-container .patient-field:nth-child(n+2) { margin-top: 14px; }
+  .newpatient-container .demo-note { margin-top: 14px; }
+  .newpatient-container .save-button { margin-top: 20px; }
+}

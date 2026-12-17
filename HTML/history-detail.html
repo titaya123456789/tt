@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#153461"><link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PillCounter">
+<title>History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#153461;--blue:#1e56a0;--bg:#e5f7fc;--white:#fff;--danger:#b3261e;--line:rgba(30,86,160,.28)}
+body{font-family:"Inter","Noto Sans Thai","Sarabun",system-ui,-apple-system,sans-serif;background:var(--navy);color:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center}
+*{box-sizing:border-box;margin:0;padding:0}button,input{font:inherit;color:inherit}
+.wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block;pointer-events:none;z-index:0}
+.header{position:relative;z-index:2;display:grid;grid-template-columns:54px 1fr 54px;align-items:center;column-gap:8px}
+.title{font-weight:700;text-align:center}
+.round{border:0;border-radius:50%;cursor:pointer;background:var(--white);color:var(--blue);display:grid;place-items:center;box-shadow:0 2px 8px rgba(21,52,97,.15);transition:transform .15s}.round:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,.row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.screen{position:relative;width:390px;height:844px;overflow:hidden;padding:92px 20px 0;background:linear-gradient(180deg,var(--bg),#f4fcfe 60%,var(--white));border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.content{position:relative;z-index:1}
+.title{font-size:24px;white-space:nowrap}
+#backBtn{justify-self:start;width:44px;height:44px}#backBtn svg{width:24px;height:24px}
+#rightBtn{justify-self:end;width:54px;height:54px;font-size:14px;font-weight:700}
+.photo-wrap{margin-top:14px;display:flex;flex-direction:column;align-items:center}
+.photo{width:152px;height:146px;border-radius:20px;overflow:hidden;background:#f1f4f6;border:4px solid var(--white);box-shadow:0 4px 14px rgba(21,52,97,.12);transition:width .2s,height .2s}
+.photo svg,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.editing .photo{width:176px;height:176px;border-width:0;box-shadow:none;border-radius:16px}
+.badge{margin-top:10px;padding:4px 16px;border-radius:999px;background:rgba(30,86,160,.12);color:var(--blue);font-size:13.5px;font-weight:500}.editing .badge{display:none}
+.fields{margin-top:12px;display:flex;flex-direction:column;gap:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fcard{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-areas:"icon label" "icon input";column-gap:12px;row-gap:3px;align-items:center;padding:10px 12px;background:var(--white);border-radius:16px;box-shadow:0 4px 14px rgba(21,52,97,.08)}
+.ficon{grid-area:icon;width:42px;height:42px;border-radius:50%;background:var(--bg);color:var(--blue);display:grid;place-items:center}.ficon svg{width:22px;height:22px}
+.fcard label{grid-area:label;font-size:15px;font-weight:700;align-self:end}
+.fcard input{grid-area:input;width:100%;height:28px;padding:0;font-size:14px;color:#000;background:transparent;border:0;border-radius:8px;outline:0}
+.row2 .fcard{column-gap:10px;padding:10px}.row2 .fcard input{font-size:13px;min-width:0}
+.editing .fcard{grid-template-columns:28px minmax(0,1fr);grid-template-areas:"icon label" "input input";column-gap:8px;row-gap:4px;padding:0 6px;background:none;box-shadow:none}
+.editing .ficon{width:28px;height:28px;background:none}.editing .ficon svg{width:24px;height:24px}
+.editing .fcard label{color:var(--blue);align-self:center}
+.editing .fcard input{height:34px;font-size:15px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--white)}
+.editing .fcard input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,86,160,.2)}
+.editing .fcard.invalid input{border-color:var(--danger)}
+.editing .fields{gap:6px;margin-top:10px}.editing .row2 .fcard input{padding:0 8px}
+.form-error{margin-top:8px;min-height:16px;text-align:center;font-size:13px;color:var(--danger)}
+.popup-overlay{position:absolute;top:8px;left:50%;z-index:10;transform:translate(-50%,-24px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .2s,visibility .25s}
+.popup-overlay.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
+.popup{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 24px 10px 12px;background:var(--white);color:#000;border-radius:999px;box-shadow:0 8px 24px rgba(21,52,97,.3);white-space:nowrap}
+.popup-icon{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#4bf314;display:grid;place-items:center}.popup-icon svg{width:22px;height:22px}
+.popup-text{font-size:20px;font-weight:600;line-height:1.1}
+@media(prefers-reduced-motion:reduce){.popup-overlay,.photo{transition:none}}
+</style>
+<link rel="stylesheet" href="fit.css">
+</head><body>
+<main class="screen" id="screen">
+<img class="wave" src="img/wave3.png" alt="" aria-hidden="true">
+<header class="header"><button class="round" id="backBtn" type="button" aria-label="Back"></button><h1 class="title" id="title">History</h1><button class="round" id="rightBtn" type="button">Edit</button></header>
+<div class="content">
+<div class="photo-wrap"><div class="photo" id="photo"></div><span class="badge" id="badge">3 pills counted</span></div>
+<div class="fields">
+<div class="fcard" data-f="name"><span class="ficon" id="icName"></span><label for="fName">Medicine Name</label><input id="fName" type="text" maxlength="60" autocomplete="off"></div>
+<div class="fcard" data-f="qty"><span class="ficon" id="icQty"></span><label for="fQty">Quantity</label><input id="fQty" type="text" inputmode="numeric" autocomplete="off"></div>
+<div class="row2">
+<div class="fcard" data-f="date"><span class="ficon" id="icDate"></span><label for="fDate">Date</label><input id="fDate" type="text"></div>
+<div class="fcard" data-f="time"><span class="ficon" id="icTime"></span><label for="fTime">Time</label><input id="fTime" type="text"></div>
+</div>
+<div class="fcard" data-f="notes"><span class="ficon" id="icNotes"></span><label for="fNotes">Notes (Optional)</label><input id="fNotes" type="text" maxlength="120" autocomplete="off"></div>
+</div>
+<p class="form-error" id="formError" role="alert"></p>
+</div>
+<div class="popup-overlay" id="popup" role="status" aria-live="polite" aria-hidden="true"><div class="popup"><span class="popup-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="popup-text">Saved!</span></div></div>
+</main>
+<script>
+const S=(p,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const PILL='<svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="38" cy="54" rx="26" ry="5" fill="#000" opacity=".12"/><g transform="rotate(-18 36 36)"><rect x="8" y="21" width="56" height="28" rx="14" fill="#fafafa" stroke="#d8dde0"/><path d="M36 21v28" stroke="#cfd5d8" stroke-width="2"/></g></svg>';
+const $=id=>document.getElementById(id);
+$('backBtn').innerHTML=S('<path d="M15 5l-7 7 7 7"/>',2.6);
+$('icName').innerHTML=S('<path d="M10.5 20.5a4.95 4.95 0 01-7-7l10-10a4.95 4.95 0 017 7z" fill="currentColor" fill-opacity=".85"/><path d="M8.5 8.5l7 7" stroke="#fff"/>');
+$('icQty').innerHTML=S('<ellipse cx="12" cy="6" rx="8" ry="3" fill="currentColor" fill-opacity=".85"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>');
+$('icDate').innerHTML=S('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" stroke-width="2.4"/>');
+$('icTime').innerHTML=S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+$('icNotes').innerHTML=S('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/>');
+const KEY='spc_history';
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch{}return[]};
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate=iso=>{const[y,m,d]=iso.split('-');return`${MONTHS[+m-1]} ${+d}, ${y}`};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const id=new URLSearchParams(location.search).get('id'),all=load();
+const rec=all.find(r=>r.id===id)||(id===null?all[0]:null);
+const $screen=$('screen'),$right=$('rightBtn');
+const F={name:$('fName'),qty:$('fQty'),date:$('fDate'),time:$('fTime'),notes:$('fNotes')};
+let editing=false;
+function fill(){
+  $('photo').innerHTML=rec.photo?`<img src="${esc(rec.photo)}" alt="Pill photo">`:PILL;
+  $('badge').textContent=`${rec.pills} pills counted`;
+  F.name.value=rec.medicine||'';F.qty.value=`${rec.pills} pills`;F.notes.value=rec.notes||'';
+  F.date.type=editing?'date':'text';F.date.value=editing?rec.date:fmtDate(rec.date);
+  F.time.type=editing?'time':'text';F.time.value=rec.time;
+  F.notes.placeholder=editing?'Add a note':'–';
+  Object.values(F).forEach(i=>{i.readOnly=!editing;i.tabIndex=editing?0:-1});
+  document.querySelectorAll('.fcard').forEach(c=>c.classList.remove('invalid'));$('formError').textContent='';
+}
+function setMode(on){editing=on;$screen.classList.toggle('editing',on);$right.textContent=on?'Save':'Edit';fill();if(on)F.name.focus()}
+function invalid(key,msg){document.querySelectorAll('.fcard').forEach(c=>c.classList.toggle('invalid',c.dataset.f===key));$('formError').textContent=msg;F[key].focus();return false}
+function save(){
+  const name=F.name.value.trim(),qm=F.qty.value.trim().match(/^(\d{1,4})(\s*pills?)?$/i),date=F.date.value,time=F.time.value;
+  if(!name)return invalid('name','Please enter the medicine name');
+  if(!qm||+qm[1]<1)return invalid('qty','Quantity must be a whole number (1 or more)');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return invalid('date','Please choose a date');
+  if(!/^\d{2}:\d{2}$/.test(time))return invalid('time','Please choose a time');
+  Object.assign(rec,{medicine:name,pills:+qm[1],date,time,notes:F.notes.value.trim()});
+  try{localStorage.setItem(KEY,JSON.stringify(all))}catch{return invalid('name','Could not save changes')}
+  setMode(false);showPopup();return true;
+}
+const $popup=$('popup');let popupTimer;
+function showPopup(){$popup.classList.add('show');$popup.setAttribute('aria-hidden','false');clearTimeout(popupTimer);popupTimer=setTimeout(hidePopup,1800)}
+function hidePopup(){clearTimeout(popupTimer);$popup.classList.remove('show');$popup.setAttribute('aria-hidden','true')}
+$popup.addEventListener('click',hidePopup);
+$right.addEventListener('click',()=>editing?save():setMode(true));
+$('backBtn').addEventListener('click',()=>{editing?setMode(false):(location.href='history.html')});
+document.querySelector('.fields').addEventListener('keydown',e=>{if(editing&&e.key==='Enter'){e.preventDefault();save()}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;hidePopup();if(editing)setMode(false)});
+rec?setMode(false):location.replace('history.html');
+</script></body></html>

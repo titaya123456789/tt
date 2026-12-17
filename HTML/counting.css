@@ -1,0 +1,233 @@
+/* =================================
+   พื้นฐาน (ใช้ร่วมกันทั้ง 3 หน้า)
+================================= */
+:root {
+  --bg-top: #e4f9ff;
+  --bg-bottom: #ffffff;
+  --card: #c6ecf1;
+  --primary: #2b44c0;
+  --success: #4cf514;
+  --header: #84b0c5;   /* แถบสีด้านบนของหน้าเลือกโหมด */
+  --gray: #d9d9d9;
+  --text: #000;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: "Inter", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #e9eef2;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  padding-bottom: 110px;
+  overflow-x: clip;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+.waves { position: absolute; left: 0; bottom: 0; width: 100%; display: block; pointer-events: none; }
+
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }
+
+/* =================================
+   แถวบน: Back + ชื่อหน้า
+================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 32px 1fr 36px;
+  align-items: center;
+  padding: 28px 21px 10px;
+  background: rgba(228, 249, 255, .92);
+  backdrop-filter: blur(6px);
+}
+.topbar.band { background: var(--header); }
+.topbar.start { grid-template-columns: 32px 1fr; }
+.topbar h1 { font-size: 22px; font-weight: 800; text-align: center; white-space: nowrap; }
+.topbar.start h1 { margin-left: 6px; font-size: 24px; text-align: left; }
+
+.back {
+  width: 32px;
+  height: 32px;
+  margin-left: -6px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--primary);
+  cursor: pointer;
+}
+.back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ปุ่มตั้งค่า (setting.png มีวงกลมอยู่ในรูปแล้ว) */
+.gear-btn {
+  grid-column: 3;
+  justify-self: end;
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+.gear-btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* =================================
+   หน้า 1: เลือกโหมดการนับ
+================================= */
+.title { margin-top: 56px; font-size: 28px; font-weight: 800; text-align: center; }
+
+.modes { display: grid; row-gap: 20px; width: 290px; max-width: calc(100% - 20px); margin: 44px auto 0; }
+
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 100px;
+  padding: 12px 6px 12px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  transition: box-shadow .15s;
+}
+.mode.selected { box-shadow: 0 0 0 2px var(--primary); }
+
+.mode .ico { flex: none; width: 56px; height: 56px; }
+.mode .ico img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.mode .txt { flex: 1; min-width: 0; }
+.mode b { display: block; font-size: 17px; font-weight: 800; line-height: 1.15; }
+.mode small { display: block; margin-top: 8px; font-size: 12px; line-height: 1.3; }
+
+/* ปุ่มลูกศรเลือกโหมด */
+.pick {
+  flex: none;
+  width: 40px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--primary);
+  cursor: pointer;
+}
+.pick svg { width: 14px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.mode.selected .pick { box-shadow: 0 0 0 2px var(--primary); }
+
+.hint { margin-top: 18px; text-align: center; font-size: 13px; color: #555; }
+
+.next {
+  display: block;
+  width: 143px;
+  height: 40px;
+  margin: 40px auto 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: 700 20px/1 "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  transition: filter .15s, transform .1s;
+}
+.next:hover:not(:disabled) { filter: brightness(1.1); }
+.next:active:not(:disabled) { transform: scale(.98); }
+.next:disabled { opacity: .45; cursor: not-allowed; }
+
+/* =================================
+   หน้า 2-4: Photo Counting / Real-Time
+================================= */
+.sub { margin-top: 20px; text-align: center; font-size: 15px; }
+
+/* กรอบรูป / กล้อง 290 x 290 */
+.stage {
+  position: relative;
+  width: 290px;
+  max-width: calc(100% - 20px);
+  aspect-ratio: 1;
+  margin: 28px auto 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  background: var(--gray);
+  color: inherit;
+  font: 400 18px/1.3 "Inter", system-ui, sans-serif;
+  text-align: center;
+}
+button.stage { cursor: pointer; }
+.stage img, .stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage span { position: relative; padding: 0 16px; }
+
+/* ปุ่มถ่ายภาพ */
+.shutter {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 28px auto 0;
+  border: 4px solid var(--primary);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary) 0 56%, #fff 58%);
+  cursor: pointer;
+  transition: transform .1s;
+}
+.shutter:active { transform: scale(.94); }
+
+/* ผลการนับ */
+.total { margin-top: 28px; text-align: center; font-size: 16px; font-weight: 800; }
+
+.count {
+  display: block;
+  width: 70px;
+  height: 60px;
+  margin: 14px auto 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--gray);
+  color: var(--text);
+  font: 700 28px/1 "Inter", system-ui, sans-serif;
+  text-align: center;
+}
+.count::placeholder { color: #777; }
+.count:not([readonly]) { background: #fff; box-shadow: 0 0 0 2px var(--primary); }
+
+.actions { display: flex; justify-content: space-between; width: 290px; max-width: calc(100% - 20px); margin: 24px auto 0; }
+.ghost {
+  width: 120px;
+  height: 30px;
+  border: 1px solid var(--primary);
+  border-radius: 15px;
+  background: #fff;
+  color: var(--text);
+  font: 700 15px/1 "Inter", system-ui, sans-serif;
+  cursor: pointer;
+}
+.ghost:hover { background: #eef2ff; }
+
+.confirm {
+  display: block;
+  width: 215px;
+  height: 38px;
+  margin: 24px auto 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--success);
+  color: #fff;
+  font: 700 22px/1 "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  transition: filter .15s, transform .1s;
+}
+.confirm:hover { filter: brightness(.95); }
+.confirm:active { transform: scale(.98); }
+
+/* Real-Time: สลับระหว่างกล้อง (camera) กับผลลัพธ์ (result) */
+.screen[data-state="camera"] .result { display: none; }
+.screen[data-state="result"] .shutter,
+.screen[data-state="result"] .waves { display: none; }

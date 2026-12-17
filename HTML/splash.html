@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Pill Counter</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+<style>
+  .app { position: relative; display: flex; align-items: center; justify-content: center; background: #e5f7fc; border-radius: 24px; }
+  body { background: #dde5ec; }
+  .logo { width: 174px; max-width: 50%; }
+  .wave { position: absolute; left: 0; bottom: 0; width: 100%; }
+  @media (max-width: 430px) { .app { border-radius: 0; } }
+</style>
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app">
+  <img class="logo" src="img/logo.png" alt="Smart Pill Counter">
+  <img class="wave" src="img/wave3.png" alt="">
+</div>
+<script>setTimeout(() => location.replace("login.html"), 2500);</script>
+</body>
+</html>

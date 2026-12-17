@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign Up - Smart Pill Counter</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+<link rel="stylesheet" href="signup.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+  <main class="signup-container">
+    <a href="login.html" class="back-btn" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#2446ba" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg>
+    </a>
+    <div class="logo"><img src="img/logo.png" alt="Smart Pill Counter Logo"></div>
+    <h1>Create Account</h1>
+    <p class="subtitle">Please fill in the information below</p>
+    <form id="signupForm">
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Username" autocomplete="username" required>
+        <img class="input-icon" src="img/user.png" alt="">
+      </div>
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Email Address" autocomplete="email" required>
+        <img class="input-icon" src="img/email.png" alt="">
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" autocomplete="new-password" required>
+        <button type="button" class="eye-button" data-for="password"><img src="img/hide-password.png" alt="Show password"></button>
+      </div>
+      <div class="input-group">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" autocomplete="new-password" required>
+        <button type="button" class="eye-button" data-for="confirmPassword"><img src="img/hide-password.png" alt="Show password"></button>
+      </div>
+      <button type="submit" class="create-button">Create Account</button>
+    </form>
+    <div class="divider">or</div>
+    <div class="social-login">
+      <button type="button" class="social" data-provider="Google"><img src="img/google.png" alt="Google"></button>
+      <button type="button" class="social" data-provider="Facebook"><img src="img/facebook.png" alt="Facebook"></button>
+      <button type="button" class="social" data-provider="LINE"><img src="img/line.png" alt="LINE"></button>
+    </div>
+    <p class="login-text">Already have an account? <a href="login.html" class="login-link">Log In</a></p>
+  </main>
+<script>
+  const $ = id => document.getElementById(id);
+
+  document.querySelectorAll('.eye-button').forEach(btn => btn.onclick = () => {
+    const input = $(btn.dataset.for), icon = btn.querySelector('img');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    icon.src = `img/${show ? 'show' : 'hide'}-password.png`;
+    icon.alt = show ? 'Hide password' : 'Show password';
+  });
+
+  document.querySelectorAll('.social').forEach(btn =>
+    btn.onclick = () => alert(`Please connect your ${btn.dataset.provider} account.`));
+
+  $('signupForm').onsubmit = e => {
+    e.preventDefault();
+    const username = $('username').value.trim(), email = $('email').value.trim();
+    if (!username || !email || !$('password').value) return;
+    if ($('password').value !== $('confirmPassword').value) return alert('Passwords do not match!');
+
+    try {
+      localStorage.setItem('spc_user', JSON.stringify({ username, email, phone: '', dob: '', photo: '' }));
+
+      let patients = [];
+      try { patients = JSON.parse(localStorage.getItem('spc_patients') || '[]'); } catch {}
+      if (!Array.isArray(patients)) patients = [];
+      if (!patients.some(p => (p.email || '').toLowerCase() === email.toLowerCase() || p.name === username)) {
+        patients.unshift({ id: 'p' + Date.now(), name: username, firstName: username, lastName: '', email, phone: '', photo: '', records: [] });
+        localStorage.setItem('spc_patients', JSON.stringify(patients));
+      }
+      localStorage.removeItem('spc_selected_patient');
+    } catch {
+      return alert('Unable to save your account. Storage is full.');
+    }
+    location.href = 'home-menu.html';
+  };
+
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#153461">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="PillCounter">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Pill Counter</title>
+    <link rel="stylesheet" href="Login.css">
+
+    <style>
+        /* ดอกจันบอกว่าต้องกรอก */
+        .input-group { position: relative; }
+        .req {
+            position: absolute;
+            right: 54px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d93025;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .subtitle b { color: #d93025; }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- Logo -->
+        <div class="logo">
+            <img src="img/logo.png" alt="Smart Pill Counter Logo">
+        </div>
+
+        <!-- Heading -->
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Please log in to continue &nbsp;(<b>*</b> Required)</p>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+
+            <!-- Username -->
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="User"
+                    autocomplete="username"
+                    required
+                    aria-required="true"
+                >
+
+                <span class="req" aria-hidden="true">*</span>
+
+                <img
+                    class="input-icon"
+                    src="img/user.png"
+                    alt="User"
+                >
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                    aria-required="true"
+                >
+
+                <span class="req" aria-hidden="true">*</span>
+
+                <button
+                    type="button"
+                    class="eye-button"
+                    onclick="togglePassword()"
+                >
+                    <img
+                        id="eyeIcon"
+                        src="img/hide-password.png"
+                        alt="Show password"
+                    >
+                </button>
+            </div>
+
+            <!-- Forgot Password -->
+            <a href="#" class="forgot">
+                Forget password?
+            </a>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-button">
+                Log In
+            </button>
+
+        </form>
+
+           <!-- or -->
+        <div class="divider">or</div>
+
+        <!-- Social Login -->
+        <div class="social-login">
+
+            <button
+                type="button"
+                class="social"
+                onclick="socialLogin('Google')"
+            >
+                <img src="img/google.png" alt="Google">
+            </button>
+
+            <button
+                type="button"
+                class="social"
+                onclick="socialLogin('Facebook')"
+            >
+                <img src="img/facebook.png" alt="Facebook">
+            </button>
+
+            <button
+                type="button"
+                class="social"
+                onclick="socialLogin('LINE')"
+            >
+                <img src="img/line.png" alt="LINE">
+            </button>
+
+        </div>
+
+        <!-- Sign Up -->
+        <p class="signup-text">
+            Don't have an account?
+        </p>
+
+        <a href="signup.html" class="signup-button">
+            Sign Up <span>›</span>
+        </a>
+
+    </main>
+
+    <script>
+
+        // Show / Hide Password
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const eyeIcon = document.getElementById("eyeIcon");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                eyeIcon.src = "img/show-password.png";
+                eyeIcon.alt = "Hide password";
+
+            } else {
+
+                password.type = "password";
+                eyeIcon.src = "img/hide-password.png";
+                eyeIcon.alt = "Show password";
+
+            }
+        }
+
+        // Login (ต้องกรอกทั้งชื่อผู้ใช้และรหัสผ่าน)
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (username === "" || password === "") {
+                alert("Please enter your username and password.");
+                return;
+            }
+
+            window.location.href = "home-menu.html";
+
+        });
+
+        // Social Login (Demo)
+        function socialLogin(provider) {
+
+            alert("Please connect your " + provider + " account.");
+
+        }
+
+    </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
+</html>

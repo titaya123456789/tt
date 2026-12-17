@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#153461"><link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PillCounter">
+<title>History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#153461;--blue:#1e56a0;--bg:#e5f7fc;--white:#fff;--danger:#e8373b;--tint:#bfeaf3}
+body{font-family:"Inter","Noto Sans Thai","Sarabun",system-ui,-apple-system,sans-serif;background:var(--navy);color:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center}
+*{box-sizing:border-box;margin:0;padding:0}button,input{font:inherit;color:inherit}
+.wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block;pointer-events:none;z-index:0}
+.header{position:relative;z-index:2;display:grid;grid-template-columns:54px 1fr 54px;align-items:center;column-gap:8px}
+.title{font-weight:700;text-align:center}
+.round{border:0;border-radius:50%;cursor:pointer;background:var(--white);color:var(--blue);display:grid;place-items:center;box-shadow:0 2px 8px rgba(21,52,97,.15);transition:transform .15s}.round:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,.row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.screen{position:relative;width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:52px 20px 0;background:linear-gradient(180deg,var(--bg),#f4fcfe 55%,var(--white));border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.header{flex:none}.title{font-size:26px}
+.round{width:44px;height:44px}.round svg{width:22px;height:22px}
+#backBtn{justify-self:start}#rightBtn{justify-self:end}
+#rightBtn.hidden{visibility:hidden;pointer-events:none}#rightBtn:disabled{opacity:.45;cursor:default}
+.hint{flex:none;margin-top:14px;text-align:center;font-size:13px;opacity:.6;height:0;overflow:hidden;transition:height .2s}.deleting .hint{height:18px}
+.list{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;margin:28px -20px 0;padding:4px 20px 96px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:rgba(30,86,160,.3) transparent}
+.deleting .list{margin-top:12px}.has-sheet .list{padding-bottom:350px}
+.row{flex:none;display:flex;align-items:center;gap:12px;cursor:pointer;border-radius:22px}
+.item{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;background:var(--white);border-radius:22px;border:2px solid transparent;box-shadow:0 4px 14px rgba(21,52,97,.1);transition:background .15s,border-color .15s}
+.selectable .item{background:var(--tint);box-shadow:none}.selected .item{border-color:var(--blue);box-shadow:0 4px 12px rgba(30,86,160,.25)}
+.thumb{flex:none;width:72px;height:72px;border-radius:16px;overflow:hidden;background:#f1f4f6;border:3px solid var(--white);box-shadow:0 1px 4px rgba(21,52,97,.12);display:grid;place-items:center}
+.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.info{flex:1;min-width:0;font-size:14px;line-height:1.35}.name{font-size:17px;font-weight:700;overflow-wrap:anywhere}.method,.date{opacity:.68}
+.count{display:flex;align-items:center;gap:6px;font-weight:700}.count svg{width:15px;height:15px}.selectable .name,.selectable .count{color:#000}
+.end{flex:none;width:30px;height:30px;display:grid;place-items:center;color:var(--blue)}.end svg{width:26px;height:26px}
+.end.out{width:32px;height:32px}.end.out svg{width:30px;height:30px}
+.empty{margin-top:60px;text-align:center;font-size:16px;opacity:.6}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:28px 24px 30px;text-align:center;background:var(--white);border-radius:32px 32px 0 0;box-shadow:0 -10px 30px rgba(21,52,97,.18);transform:translateY(105%);visibility:hidden;transition:transform .28s,visibility .28s}
+.sheet.show{transform:none;visibility:visible}
+.sheet-icon{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:#fde3e3;color:var(--danger);display:grid;place-items:center}.sheet-icon svg{width:28px;height:28px}
+.sheet h2{font-size:20px;color:#000}
+.chip{display:inline-block;margin-top:10px;padding:3px 14px;border-radius:999px;background:#fde3e3;color:var(--danger);font-size:12.5px;font-weight:700}
+.sheet p{margin:14px 8px 22px;font-size:14.5px;line-height:1.45;color:#555}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{height:50px;border:0;border-radius:999px;font-size:17px;font-weight:700;cursor:pointer}.btn:active{transform:scale(.98)}
+.btn.cancel{background:rgba(30,86,160,.2);color:var(--blue)}.btn.delete{background:var(--danger);color:var(--white)}
+@media(prefers-reduced-motion:reduce){.sheet,.hint{transition:none}}
+</style>
+<link rel="stylesheet" href="fit.css">
+<style>@media(max-width:430px){.screen{overflow:hidden}}</style> <!-- sheet ที่ซ่อนอยู่ล่างจอ ต้องไม่ทำให้หน้าเลื่อน -->
+</head><body>
+<main class="screen" id="screen">
+<img class="wave" src="img/wave3.png" alt="" aria-hidden="true">
+<header class="header"><button class="round" id="backBtn" type="button" aria-label="Back"></button><h1 class="title">History</h1><button class="round" id="rightBtn" type="button"></button></header>
+<p class="hint" id="hint">Select history records to delete.</p>
+<section class="list" id="list" aria-label="History records"></section>
+<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheetTitle" aria-hidden="true">
+<div class="sheet-icon" id="sheetIcon"></div><h2 id="sheetTitle">Delete Selected History</h2><span class="chip" id="chip">1 selected</span>
+<p>Are you sure you want to delete the selected history records?</p>
+<div class="actions"><button class="btn cancel" id="cancelBtn" type="button">Cancel</button><button class="btn delete" id="deleteBtn" type="button">Delete</button></div>
+</div>
+</main>
+<script>
+const S=(p,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={back:S('<path d="M15 5l-7 7 7 7"/>',2.6),trash:S('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),chev:S('<path d="M9 5l7 7-7 7"/>',2.6),
+minus:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e8373b"/><path d="M7.5 12h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+cap:S('<path d="M10.5 20.5a4.95 4.95 0 01-7-7l10-10a4.95 4.95 0 017 7z"/><path d="M8.5 8.5l7 7"/>')};
+const PILL='<svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="38" cy="52" rx="24" ry="5" fill="#000" opacity=".12"/><g transform="rotate(-18 36 36)"><rect x="9" y="22" width="54" height="26" rx="13" fill="#fafafa" stroke="#d8dde0"/><path d="M36 22v26" stroke="#cfd5d8" stroke-width="2"/></g></svg>';
+const KEY='spc_history';
+const SEED=['h1','h2','h3','h4'].map(id=>({id,patient:'John Naja',age:72,method:'Photo Count',pills:3,medicine:'Paracetamol 500mg',date:'2025-12-23',time:'15:30',notes:'Morning dose'}));
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch{}try{localStorage.setItem(KEY,JSON.stringify(SEED))}catch{}return SEED.map(r=>({...r}))}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}};
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate=iso=>{const[y,m,d]=iso.split('-');return`${MONTHS[+m-1]} ${+d}, ${y}`};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let data=load(),deleteMode=false;const selected=new Set();
+const $=id=>document.getElementById(id);
+const $list=$('list'),$screen=$('screen'),$right=$('rightBtn'),$back=$('backBtn'),$sheet=$('sheet');
+$back.innerHTML=ICON.back;$('sheetIcon').innerHTML=ICON.trash;
+function render(){
+  const top=$list.scrollTop;
+  $screen.classList.toggle('deleting',deleteMode);
+  if(deleteMode){$right.className='round hidden';$right.innerHTML='';$right.removeAttribute('aria-label');$right.disabled=true;$right.tabIndex=-1}
+  else{$right.className='round';$right.tabIndex=0;$right.innerHTML=ICON.trash;$right.setAttribute('aria-label','Delete records');$right.disabled=!data.length}
+  $list.innerHTML=data.length?data.map(r=>{const sel=selected.has(r.id);return`
+  <div class="row${deleteMode?' selectable':''}${sel?' selected':''}" role="button" tabindex="0" data-id="${r.id}" ${deleteMode?`aria-pressed="${sel}"`:''}>
+  <div class="item"><div class="thumb">${r.photo?`<img src="${esc(r.photo)}" alt="">`:PILL}</div>
+  <div class="info"><div class="name">${esc(r.patient)}${r.age!==''&&r.age!=null?` • ${esc(r.age)} y`:''}</div><div class="method">${esc(r.method)}</div>
+  <div class="count">${ICON.cap}${esc(r.pills)} pills</div><div class="date">${fmtDate(r.date)} ${esc(r.time)}</div></div>
+  ${deleteMode?'':`<div class="end">${ICON.chev}</div>`}</div>${deleteMode?`<div class="end out">${ICON.minus}</div>`:''}</div>`}).join(''):'<p class="empty">No history records</p>';
+  const n=selected.size,show=deleteMode&&n>0;
+  $('chip').textContent=n+' selected';$sheet.classList.toggle('show',show);$sheet.setAttribute('aria-hidden',String(!show));$screen.classList.toggle('has-sheet',show);
+  $list.scrollTop=top;
+}
+function activate(row){
+  const id=row.dataset.id;
+  if(!deleteMode){location.href='history-detail.html?id='+encodeURIComponent(id);return}
+  selected.has(id)?selected.delete(id):selected.add(id);render();
+}
+$list.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)activate(r)});
+$list.addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activate(r)}});
+const exitDelete=()=>{deleteMode=false;selected.clear();render()};
+$right.addEventListener('click',()=>{if(!deleteMode){deleteMode=true;render()}});
+$back.addEventListener('click',()=>{deleteMode?exitDelete():(location.href='home-menu.html')});
+$('cancelBtn').addEventListener('click',()=>{selected.clear();render()});
+$('deleteBtn').addEventListener('click',()=>{data=data.filter(r=>!selected.has(r.id));selected.clear();persist();render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&deleteMode)exitDelete()});
+addEventListener('pageshow',()=>{data=load();render()});
+render();
+</script></body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Patient Information - Smart Pill Counter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="patient.css">
+</head>
+
+<body>
+
+    <main class="patient-container">
+
+        <img class="wave" src="img/wave3.png" alt="" aria-hidden="true">
+
+        <!-- แถบสถานะจำลอง -->
+        <div class="status" aria-hidden="true">
+            <span>9:41</span>
+            <svg viewBox="0 0 62 14" fill="currentColor">
+                <rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/>
+                <rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/>
+                <rect x="30" y="1" width="28" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <rect x="32" y="3" width="19" height="8" rx="2"/><rect x="59" y="5" width="2" height="4" rx="1"/>
+            </svg>
+        </div>
+
+        <!-- Back + Heading (แถวเดียวกัน) : กลับไปหน้า Home -->
+        <header class="header">
+            <a href="home.html" class="back-btn" aria-label="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1e56a0" stroke-width="2.6"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 5 L8 12 L15 19"/>
+                </svg>
+            </a>
+            <h1>Patient Information</h1>
+            <span></span>
+        </header>
+
+        <p class="subtitle">Choose a registration method below to proceed:</p>
+
+        <!-- Cards -->
+        <div class="cards">
+
+            <!-- New Patient : กรอกข้อมูล -> Save -> Patient Saved -> Start -> หน้านับ -->
+            <a href="new-patient.html" class="card primary">
+                <div class="card-body">
+                    <h2>New Patient</h2>
+                    <p>Register a brand new patient profile</p>
+                    <span class="chip">Step 1 • New record</span>
+                    <span class="cta">
+                        Create New Profile
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+                    </span>
+                </div>
+                <span class="icon-frame" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <circle cx="28" cy="20" r="10" fill="#153461"/>
+                        <path d="M6 56C6 44 15 37 28 37S50 44 50 56Z" fill="#153461"/>
+                        <circle cx="47" cy="45" r="14" fill="#1e56a0" stroke="#e5f7fc" stroke-width="3"/>
+                        <path d="M47 38v14M40 45h14" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </a>
+
+            <!-- Existing Patient : เลือกผู้ป่วย -> existing-patient-detail -> New Count -> หน้านับ -->
+            <a href="existing-patient.html" class="card secondary">
+                <div class="card-body">
+                    <h2>Existing Patient</h2>
+                    <p>Search and retrieve existing patient records</p>
+                    <span class="chip">Records • Search</span>
+                    <span class="cta">
+                        Browse Records
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+                    </span>
+                </div>
+                <span class="icon-frame" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <path d="M6 16a4 4 0 0 1 4-4h14l6 6h24a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#153461"/>
+                        <rect x="13" y="20" width="38" height="20" rx="2.5" fill="#fff"/>
+                        <path d="M6 30a4 4 0 0 1 4-4h44a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#1e56a0"/>
+                        <path d="M32 34v14M25 41h14" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

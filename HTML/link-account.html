@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linked Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#153461; --blue:#1e56a0; --bg:#e5f7fc; --white:#ffffff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Inter", "Noto Sans Thai", "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--navy);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- App screen 390 x 844 ---------- */
+  .screen {
+    position: relative;
+    width: 390px; height: 844px;
+    background: var(--bg);
+    border-radius: 36px;
+    overflow: hidden;
+    padding: 76px 20px 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  @media (max-width: 430px) {
+    body { background: var(--bg); display: block; }
+    .screen { width: 100%; height: 100vh; min-height: 700px; border-radius: 0; box-shadow: none; }
+  }
+
+  /* ---------- Header ---------- */
+  .header { display: grid; grid-template-columns: 54px 1fr 54px; align-items: center; column-gap: 8px; }
+  .title { font-size: 22px; font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; }
+  .back {
+    justify-self: start;
+    width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: none; color: var(--blue);
+    display: grid; place-items: center; cursor: pointer;
+    position: relative; z-index: 10;
+  }
+  .back svg { width: 26px; height: 26px; }
+  .subtitle { margin-top: 12px; text-align: center; font-size: 14px; opacity: .7; }
+
+  .save-btn {
+    justify-self: end;
+    width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--white); color: var(--blue);
+    font: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(21,52,97,.15);
+    transition: transform .15s ease;
+  }
+  .save-btn:active { transform: scale(.96); }
+
+  /* ---------- Cards ---------- */
+  .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+
+  .card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--white);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(21,52,97,.10);
+  }
+  .logo {
+    flex: 0 0 64px; width: 64px; height: 64px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+  }
+  .logo svg { width: 64px; height: 64px; }
+  .logo.google { border: 1px solid #dbe6ee; }
+  .logo.google svg { width: 34px; height: 34px; }
+
+  .text { flex: 1 1 0; min-width: 0; }
+  .text h2 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .text p  { margin-top: 3px; font-size: 13.5px; line-height: 1.4; opacity: .75; }
+
+  /* One button that toggles between Connect and Connected */
+  .toggle {
+    flex: 0 0 auto; min-width: 112px; justify-content: center;
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 38px; padding: 0 16px;
+    border: 0; border-radius: 12px;
+    font: inherit; font-size: 14.5px; font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s ease, background-color .15s ease, color .15s ease;
+  }
+  .toggle:active { transform: scale(.96); }
+  .toggle svg { width: 16px; height: 16px; }
+  .toggle[aria-pressed="false"] {
+    background: var(--blue); color: var(--white);
+    box-shadow: 0 3px 8px rgba(21,52,97,.22);
+  }
+  .toggle[aria-pressed="true"] {
+    background: var(--bg); color: var(--blue);
+    font-weight: 500;
+  }
+  .toggle:focus-visible, .back:focus-visible, .save-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* ---------- Note ---------- */
+  .note {
+    position: relative;
+    margin: 16px 0 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    box-shadow: 0 2px 10px rgba(21,52,97,.08);
+    z-index: 2;
+  }
+  .note svg {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    color: var(--navy);
+  }
+
+  /* ---------- Bottom wave ---------- */
+  .wave {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ---------- Saved popup ---------- */
+  .popup-overlay {
+    position: absolute; top: 8px; left: 50%; z-index: 10;
+    transform: translate(-50%, -24px);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: transform .25s ease, opacity .2s ease, visibility .25s;
+  }
+  .popup-overlay.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; pointer-events: auto; }
+  .popup {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 10px 24px 10px 12px;
+    background: var(--white); color: #000;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(21,52,97,.3);
+    white-space: nowrap;
+  }
+  .popup-icon {
+    flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%;
+    background: #4bf314; display: grid; place-items: center;
+  }
+  .popup-icon svg { width: 22px; height: 22px; }
+  .popup-text { font-size: 20px; font-weight: 600; line-height: 1.1; }
+  @media (prefers-reduced-motion: reduce) {
+    .popup-overlay, .toggle, .save-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="screen">
+
+    <header class="header">
+      <button class="back" type="button" aria-label="Back" onclick="window.location.href='account.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 class="title">Linked Account</h1>
+      <button class="save-btn" id="saveBtn" type="button">Save</button>
+    </header>
+    <p class="subtitle">Connect social accounts for easier login</p>
+
+    <section class="list">
+
+      <!-- Google -->
+      <div class="card">
+        <span class="logo google">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+          </svg>
+        </span>
+        <div class="text">
+          <h2>Google</h2>
+          <p id="desc-google"></p>
+        </div>
+        <button class="toggle" type="button" data-key="google"></button>
+      </div>
+
+      <!-- Facebook -->
+      <div class="card">
+        <span class="logo">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+            <path fill="#fff" d="M26.5 44V28.5h5.2l.8-6h-6v-3.8c0-1.7.5-2.9 3-2.9h3.2V10.4c-.6-.1-2.5-.2-4.7-.2-4.6 0-7.7 2.8-7.7 7.9v4.4h-5.2v6h5.2V44h5.2z"/>
+          </svg>
+        </span>
+        <div class="text">
+          <h2>Facebook</h2>
+          <p id="desc-facebook"></p>
+        </div>
+        <button class="toggle" type="button" data-key="facebook"></button>
+      </div>
+
+      <!-- Line -->
+      <div class="card">
+        <span class="logo">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="#06C755"/>
+            <path fill="#fff" d="M24 10c-8.8 0-16 5.8-16 13 0 6.4 5.7 11.8 13.4 12.8.5.1 1.2.4 1.4.8.2.4.1 1.1.1 1.5l-.2 1.4c-.1.4-.3 1.6 1.4.9s9.3-5.5 12.7-9.4C39.1 28.7 40 26 40 23c0-7.2-7.2-13-16-13z"/>
+            <text x="24" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#06C755">LINE</text>
+          </svg>
+        </span>
+        <div class="text">
+          <h2>Line</h2>
+          <p id="desc-line"></p>
+        </div>
+        <button class="toggle" type="button" data-key="line"></button>
+      </div>
+
+    </section>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>
+      </svg>
+      <span>Linked accounts allow you to sign in quickly and securely using third-party credentials.</span>
+    </div>
+
+    <div class="popup-overlay" id="popup" role="status" aria-live="polite" aria-hidden="true">
+      <div class="popup">
+        <span class="popup-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        <span class="popup-text">Saved!</span>
+      </div>
+    </div>
+
+    <img class="wave" src="img/wave3.png" alt="" aria-hidden="true">
+  </main>
+
+<script>
+  const PROVIDERS = {
+    google:   { name: 'Google',   on: 'Log in with your Google account',   off: 'Connect your Google account' },
+    facebook: { name: 'Facebook', on: 'Log in with your Facebook account', off: 'Connect your Facebook account' },
+    line:     { name: 'Line',     on: 'Log in with your Line account',     off: 'Connect your Line account' }
+  };
+
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  // Current saved state, and the state being edited on screen
+  const saved = { google: true, facebook: false, line: false };
+  const draft = { ...saved };
+
+  function render() {
+    document.querySelectorAll('.toggle').forEach(btn => {
+      const key = btn.dataset.key;
+      const p = PROVIDERS[key];
+      const on = draft[key];
+      btn.setAttribute('aria-pressed', on);
+      btn.setAttribute('aria-label', on ? `${p.name} connected. Press to disconnect` : `Connect ${p.name}`);
+      btn.innerHTML = on ? CHECK + 'Connected' : 'Connect';
+      document.getElementById('desc-' + key).textContent = on ? p.on : p.off;
+    });
+  }
+
+  document.querySelectorAll('.toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.key;
+
+      // ถ้ากดบัญชีที่ Connected อยู่ ให้ยกเลิก
+      if (draft[selected]) {
+        draft[selected] = false;
+      }
+      // ถ้าเลือกบัญชีใหม่ ให้เชื่อมต่อได้เพียงบัญชีเดียว
+      else {
+        Object.keys(draft).forEach(key => { draft[key] = false; });
+        draft[selected] = true;
+      }
+
+      render();
+    });
+  });
+
+  /* ---------- Save + popup ---------- */
+  const $popup = document.getElementById('popup');
+  let popupTimer;
+  function showPopup() {
+    $popup.classList.add('show');
+    $popup.setAttribute('aria-hidden', 'false');
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(hidePopup, 1800);
+  }
+  function hidePopup() {
+    clearTimeout(popupTimer);
+    $popup.classList.remove('show');
+    $popup.setAttribute('aria-hidden', 'true');
+  }
+  $popup.addEventListener('click', hidePopup);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePopup(); });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    // TODO: send `draft` to your API here (e.g. fetch('/api/linked-accounts', { method: 'PATCH', body: JSON.stringify(draft) }))
+    Object.assign(saved, draft);
+    showPopup();
+  });
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* =================================
+   ใช้ร่วมกัน: Settings + Edit Login
+   (About Us / Preference ใช้ about-pref.css)
+================================= */
+:root {
+  --navy: #153461;
+  --blue: #1e56a0;
+  --bg: #e5f7fc;
+  --white: #ffffff;
+  --muted: rgba(21, 52, 97, .62);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* จำลองหน้าจอโทรศัพท์ 390 x 844 */
+body {
+  display: flex; justify-content: center; align-items: center;
+  min-height: 100vh; padding: 24px 0;
+  background: #dde5ec; color: var(--navy);
+  font: 16px "Inter", "Noto Sans Thai", system-ui, sans-serif;
+}
+.screen {
+  position: relative; display: flex; flex-direction: column; flex: none;
+  width: 390px; height: 844px; padding: 0 21px 110px; overflow: hidden;
+  background: var(--bg); border-radius: 24px; box-shadow: 0 10px 40px rgba(0, 0, 0, .18);
+}
+@media (max-width: 430px) { body { padding: 0; } .screen { border-radius: 0; box-shadow: none; } }
+
+/* คลื่นด้านล่าง */
+.waves { position: absolute; left: 0; bottom: 0; width: 100%; display: block; pointer-events: none; }
+
+/* ไอคอนเส้น */
+svg.i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.i.fill { fill: currentColor; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+/* แถวบน: ปุ่ม Back (+ ชื่อหน้า) */
+.topbar {
+  display: grid; grid-template-columns: 40px 1fr 40px; align-items: center;
+  margin: 0 -21px; padding: 28px 21px 10px;
+}
+.topbar h1 { grid-column: 2; font-size: 22px; font-weight: 700; text-align: center; }
+.back {
+  width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: var(--white); color: var(--blue); box-shadow: 0 2px 8px rgba(21, 52, 97, .15); cursor: pointer;
+}
+.back svg { width: 20px; height: 20px; stroke-width: 2.2; }
+
+/* วงกลมไอคอน */
+.ico { flex: none; width: 47px; height: 47px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); color: var(--blue); }
+.ico svg { width: 24px; height: 24px; }
+.chev { flex: none; width: 16px; height: 28px; stroke-width: 2.6; color: var(--blue); }
+
+/* =================================
+   SETTINGS
+================================= */
+.gear { width: 95px; height: 95px; margin: 40px auto 0; }
+.gear img { width: 100%; height: 100%; object-fit: contain; }
+.title { margin-top: 20px; font-size: 22px; font-weight: 800; text-align: center; }
+
+.menu { display: grid; row-gap: 16px; width: 290px; max-width: 100%; margin: 28px auto 0; }
+.menu-item {
+  display: flex; align-items: center; gap: 18px; height: 64px; padding: 0 14px;
+  border: 1px solid var(--blue); border-radius: 12px; background: var(--white);
+  color: inherit; text-decoration: none; font-size: 18px; font-weight: 600; transition: background .15s;
+}
+.menu-item:hover { background: var(--bg); }
+.menu-item:active { transform: scale(.98); }
+
+/* =================================
+   EDIT LOGIN
+================================= */
+.stack { display: grid; row-gap: 18px; width: 300px; max-width: 100%; margin: 36px auto 30px; }
+.card { border: 1px solid var(--blue); border-radius: 12px; background: var(--white); }
+
+.item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.item .ico { width: 42px; height: 42px; }
+.item .ico svg { width: 22px; height: 22px; }
+.item .txt { flex: 1; min-width: 0; }
+.item b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+.item small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+
+/* ปุ่ม Connect บัญชี Google / Facebook / Line */
+.socials { display: flex; justify-content: space-around; padding: 4px 14px 14px; }
+.social {
+  width: 62px; height: 66px; display: grid; justify-items: center; align-content: center; gap: 6px;
+  border: 1px solid #cfe3e8; border-radius: 8px; background: var(--white); cursor: pointer;
+}
+.social img { width: 24px; height: 24px; object-fit: contain; }
+.social span { padding: 1px 8px; border-radius: 4px; background: var(--bg); color: var(--blue); font-size: 11px; font-weight: 600; }
+.social.on span { background: var(--navy); color: var(--white); }
+
+.save {
+  width: 300px; max-width: 100%; height: 46px; margin: auto auto 0; border: 0; border-radius: 23px;
+  background: linear-gradient(90deg, var(--navy), var(--blue)); color: var(--white);
+  font: 700 18px/1 "Inter", system-ui, sans-serif; cursor: pointer; transition: filter .15s, transform .1s;
+}
+.save:hover { filter: brightness(1.12); }
+.save:active { transform: scale(.98); }
+
+/* =================================
+   ACCOUNT: คำอธิบายใต้ชื่อหน้า + การ์ดลบบัญชี
+================================= */
+.topbar p { grid-column: 1 / -1; margin-top: 8px; font-size: 13.5px; text-align: center; color: var(--muted); }
+.stack { margin-top: 20px; }
+.danger .item b { color: #c0392b; }
+.danger .ico { background: #fde8e6; color: #c0392b; }

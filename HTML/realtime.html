@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Camera Counting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="realtime.css">
+<style>
+  #screen { position: relative; box-sizing: border-box; --top: 72px; }
+  @media (max-width: 430px) { #screen { --top: 40px; } }
+
+  #screen .topbar, #screen .sub, #screen #pname,
+  #screen .stage, #screen .shutter, #screen .result {
+    position: absolute; margin: 0; box-sizing: border-box;
+    left: 0; right: 0; margin-inline: auto; bottom: auto; transform: none;
+  }
+
+  /* หัวข้อและปุ่มย้อนกลับ */
+  #screen .topbar { top: var(--top); width: 100%; height: 40px; padding: 0;
+    display: flex; align-items: center; justify-content: center; }
+  #screen .topbar h1 { margin: 0; font-size: 21px; line-height: normal; white-space: nowrap; }
+  #screen .back { position: absolute; left: 20px; top: 0; width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center; }
+  #screen .back svg { width: 20px; height: 20px; }
+
+  /* คำอธิบาย ชื่อผู้ป่วย และกล้อง */
+  #screen .sub { top: calc(var(--top) + 50px); font-size: 14px; line-height: 17px; text-align: center; }
+  #screen #pname { top: calc(var(--top) + 85px); width: 290px; height: 42px; padding: 0 14px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: #fff; border: 2px solid #1e56a0; border-radius: 10px; box-shadow: none;
+    font: 700 16px Inter, system-ui, sans-serif; color: #153461; white-space: nowrap; }
+  #screen #pname svg { width: 20px; height: 20px; flex: none; fill: #1e56a0; stroke: none; }
+  #screen .stage { top: calc(var(--top) + 145px); width: 290px; height: 290px; overflow: hidden; }
+  #screen .stage video, #screen .stage canvas { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ปุ่มถ่าย */
+  #screen .shutter { top: calc(var(--top) + 465px); width: 72px; height: 72px; }
+
+  /* หน้านับเม็ดยา */
+  #screen .result { top: calc(var(--top) + 435px); width: 100%; padding: 0 20px; text-align: center; }
+  #screen .total { margin: 22px 0 0; font-size: 14px; font-weight: 700; line-height: 17px; }
+  #screen .stepper { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 12px 0 0; }
+  #screen .step { width: 44px; height: 44px; }
+  #screen .count { width: 80px; height: 56px; box-sizing: border-box; }
+  #screen .actions { display: flex; justify-content: space-between; width: 290px; margin: 20px auto 0; }
+  #screen .ghost { width: 135px; height: 34px; }
+  #screen .confirm { display: block; width: 215px; height: 42px; margin: 24px auto 0; }
+
+  /* ปุ่ม − + แสดงเฉพาะตอนกด Edit Count */
+  #screen .stepper .step { visibility: hidden; }
+  #screen .stepper.editing .step { visibility: visible; }
+
+  /* เอากรอบนอกของช่องตัวเลขออกตอนถูกเลือก */
+  #screen .count:focus, #screen .count:focus-visible { outline: none; box-shadow: none; }
+</style>
+</head>
+
+<body>
+  <!-- data-state: "camera" = หน้ากล้อง, "result" = หน้านับเม็ดยา -->
+  <main class="screen" id="screen" data-state="camera">
+
+    <div class="topbar">
+      <a class="back" href="home-menu.html" aria-label="Back">
+        <svg viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg>
+      </a>
+      <h1>Real-Time Camera Counting</h1>
+    </div>
+
+    <p class="sub">Place pills within the camera frame.</p>
+
+    <!-- ชื่อผู้ป่วยที่เลือกมา -->
+    <div class="patient" id="pname">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-3.6 3.6-5.5 7.5-5.5s6.9 1.9 7.5 5.5z"/></svg>
+      <span id="pnameText"></span>
+    </div>
+
+    <!-- กล้อง (สด) / ภาพที่ถ่ายแล้ว -->
+    <div class="stage">
+      <video id="cam" autoplay playsinline muted></video>
+      <canvas id="shot" hidden></canvas>
+      <p id="msg" hidden>Can't open the camera here.<br>Tap the shutter to use your phone camera.</p>
+    </div>
+
+    <!-- สำรอง: เปิดกล้องของเครื่องผ่านปุ่มเลือกไฟล์ (ใช้เมื่อเปิดกล้องในหน้าเว็บไม่ได้) -->
+    <input type="file" id="file" accept="image/*" capture="environment" hidden>
+
+    <!-- หน้ากล้อง: ปุ่มถ่าย -->
+    <button type="button" class="shutter" id="shutter" aria-label="Take photo"></button>
+
+    <!-- หน้านับเม็ดยา -->
+    <section class="result" aria-label="Counting result">
+      <p class="total">Total Pills Detected</p>
+
+      <div class="stepper">
+        <button type="button" class="step" id="minus" aria-label="Decrease count">&minus;</button>
+        <input class="count" id="count" type="text" inputmode="numeric" value="0" aria-label="Total pills detected" readonly>
+        <button type="button" class="step" id="plus" aria-label="Increase count">+</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="ghost" id="edit-count">Edit Count</button>
+        <button type="button" class="ghost" id="retake">Retake Photo</button>
+      </div>
+
+      <button type="button" class="confirm" id="confirm">Confirm Save</button>
+    </section>
+
+    <img class="waves" src="img/wave3.png" alt="">
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const screen = $('screen'), cam = $('cam'), shot = $('shot'), msg = $('msg'), count = $('count');
+
+    const SIZE = 600;          // ขนาดภาพที่ถ่าย (สี่เหลี่ยมจัตุรัส, px)
+    let stream = null;         // กล้องที่เปิดอยู่
+    let nativeMode = false;    // true = เปิดกล้องในหน้าเว็บไม่ได้ -> ใช้กล้องของเครื่องแทน
+
+   // ---------- ผู้ป่วยที่เลือกไว้ ----------
+const read = (key, fallback) => {
+  let raw = null;
+  try { raw = localStorage.getItem(key); } catch {}
+  if (raw === null) return fallback;
+  try { return JSON.parse(raw) ?? fallback; } catch { return raw; }   // ถ้าไม่ใช่ JSON ให้คืนข้อความดิบ
+};
+
+const getName = p => {
+  if (!p) return '';
+  if (typeof p !== 'object') return String(p);
+  const full = p.name || p.fullName || p.full_name || p.patientName || p.patient_name;
+  if (full) return full;
+  const first = p.firstName || p.first_name || p.firstname || p.fname || '';
+  const last  = p.lastName  || p.last_name  || p.lastname  || p.lname || '';
+  return `${first} ${last}`.trim();
+};
+
+const patients = read('spc_patients', []);
+const current  = read('spc_selected_patient', null);
+const currentId = (current && typeof current === 'object') ? current.id : current;
+const patient  = (Array.isArray(patients) && patients.find(p => String(p.id) === String(currentId))) || null;
+
+const pname = getName(patient) || getName(current) || localStorage.getItem('spc_patient');
+$('pnameText').textContent = pname || 'No patient selected';
+$('pname').classList.toggle('empty', !pname);
+
+    // TODO: ต่อโมเดล/API นับเม็ดยาที่นี่ รับ <canvas> แล้วคืนจำนวนเม็ดยา
+    // ถ้ายังไม่ต่อ ให้คืน null (เริ่มที่ 0 แล้วกด Edit Count ปรับเอง)
+    async function detectPills(canvas) {
+      return null;
+    }
+
+    // ---------- เปิด / ปิดกล้อง ----------
+    async function startCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },   // กล้องหลัง
+          audio: false
+        });
+        cam.srcObject = stream;
+        cam.hidden = false;
+        msg.hidden = true;
+      } catch {
+        nativeMode = true;     // ไม่อนุญาตกล้อง / ไม่ใช่ HTTPS ฯลฯ
+        cam.hidden = true;
+        msg.hidden = false;
+      }
+    }
+
+    function stopCamera() {
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      stream = null;
+    }
+
+    // ---------- แสดงภาพที่ถ่าย แล้วไปหน้านับเม็ดยา ----------
+    function showShot(source, w, h) {
+      const side = Math.min(w, h);                         // ครอปตรงกลางเป็นสี่เหลี่ยมจัตุรัส
+      shot.width = shot.height = SIZE;
+      shot.getContext('2d').drawImage(source, (w - side) / 2, (h - side) / 2, side, side, 0, 0, SIZE, SIZE);
+      shot.hidden = false;
+      msg.hidden = true;
+
+      setCount(0);
+      setEditing(false);
+      screen.dataset.state = 'result';
+      detectPills(shot).then(n => { if (n != null) setCount(n); });
+    }
+
+    // ปุ่มถ่าย
+    $('shutter').onclick = () => {
+      if (nativeMode) { $('file').click(); return; }       // สำรอง: เปิดกล้องของเครื่อง
+      if (!cam.videoWidth) return;                         // กล้องยังไม่พร้อม
+      showShot(cam, cam.videoWidth, cam.videoHeight);
+      stopCamera();
+    };
+
+    // รูปจากกล้องของเครื่อง (โหมดสำรอง)
+    $('file').onchange = e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { showShot(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(img.src); };
+      img.src = URL.createObjectURL(f);
+    };
+
+    // ถ่ายใหม่
+    $('retake').onclick = () => {
+      shot.hidden = true;
+      setEditing(false);
+      screen.dataset.state = 'camera';
+      if (nativeMode) msg.hidden = false; else startCamera();
+    };
+
+    // ---------- จำนวนเม็ดยา: − [ตัวเลข] + ----------
+    const setCount = n => { count.value = Math.max(0, Math.min(999, n)); };
+
+    // เปิด / ปิดโหมดแก้ไขจำนวน
+    function setEditing(on) {
+      count.closest('.stepper').classList.toggle('editing', on);
+      count.readOnly = !on;
+      if (on) { count.focus(); count.select(); } else { count.blur(); }
+    }
+
+    $('minus').onclick = () => setCount(Number(count.value) - 1);
+    $('plus').onclick  = () => setCount(Number(count.value) + 1);
+    count.oninput = () => { count.value = count.value.replace(/\D/g, '').slice(0, 3); };
+    count.onblur  = () => setCount(Number(count.value) || 0);
+    $('edit-count').onclick = () => setEditing(count.readOnly);   // กดซ้ำเพื่อซ่อน
+
+       // ---------- ยืนยัน: บันทึกเข้า History แล้วไปหน้า history ----------
+    const getAge = p => (p && (p.age ?? p.Age)) ?? '';
+
+    // ย่อภาพจาก canvas เป็น thumbnail เล็กๆ เพื่อไม่ให้ localStorage เต็ม
+    function makeThumb(src, size = 200) {
+      try {
+        const w = src.width, h = src.height, side = Math.min(w, h);
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        c.getContext('2d').drawImage(src, (w - side) / 2, (h - side) / 2, side, side, 0, 0, size, size);
+        return c.toDataURL('image/jpeg', 0.7);
+      } catch { return ''; }
+    }
+
+    $('confirm').onclick = () => {
+      if (!patient) {
+        alert('Please select a patient first.');
+        location.href = 'existing-patient.html';
+        return;
+      }
+      setCount(count.value);
+
+      const now = new Date(), pad = n => String(n).padStart(2, '0');
+      const rec = {
+        id: 'h' + Date.now(),
+        patientId: patient.id,
+        patient: pname,
+        age: getAge(patient),
+        method: 'Real-Time Count',
+        pills: Number(count.value),
+        medicine: patient.medicine || '',
+        date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+        time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+        notes: '',
+        photo: makeThumb(shot)
+      };
+
+      let hist = read('spc_history', []);
+      if (!Array.isArray(hist)) hist = [];
+      hist.unshift(rec);   // ใหม่สุดอยู่บนสุด
+
+      try {
+        localStorage.setItem('spc_history', JSON.stringify(hist));
+      } catch {
+        rec.photo = '';    // ถ้าเต็ม ลองบันทึกโดยไม่เก็บรูป
+        try { localStorage.setItem('spc_history', JSON.stringify(hist)); }
+        catch { alert('Unable to save. Storage is full.'); return; }
+      }
+      location.href = 'history.html';
+    };
+
+    addEventListener('pagehide', stopCamera);   // ปิดกล้องเมื่อออกจากหน้า
+    startCamera();
+  </script>
+</body>
+</html>

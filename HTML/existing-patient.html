@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+
+<title>Existing Patient</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #153461;
+    --blue: #1e56a0;
+    --bg: #e5f7fc;
+    --white: #fff;
+    --tint: #bfeaf3;
+    --muted: rgba(21,52,97,.6);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button, input {
+    font: inherit;
+    color: inherit;
+}
+
+.round, .back {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgba(21,52,97,.15);
+    transition: transform .15s;
+}
+
+.round:active, .back:active {
+    transform: scale(.96);
+}
+
+.round svg, .back svg {
+    width: 22px;
+    height: 22px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.header {
+    flex: none;
+    display: grid;
+    grid-template-columns: 54px 1fr 54px;
+    align-items: center;
+    column-gap: 8px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.screen {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    /* ปรับระยะด้านบนหลังเอา Status Bar ออก */
+    padding: 52px 20px 0;
+
+    background: linear-gradient(
+        180deg,
+        var(--bg),
+        #f4fcfe 60%,
+        var(--white)
+    );
+
+    border-radius: 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.subtitle {
+    flex: none;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.search {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    margin-top: 22px;
+    padding: 0 14px;
+    background: var(--tint);
+    border-radius: 14px;
+}
+
+.search img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 17px;
+}
+
+.search input::placeholder {
+    color: var(--muted);
+}
+
+.search:focus-within {
+    box-shadow: 0 0 0 2px var(--blue);
+}
+
+.list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    list-style: none;
+    margin: 18px -20px 0;
+    padding: 4px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    /* ซ่อนแถบเลื่อน (Scrollbar) แต่ยังเลื่อนได้ปกติ */
+    -ms-overflow-style: none;  /* IE และ Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+
+.list::-webkit-scrollbar {
+    display: none;             /* Chrome, Safari และ Opera */
+}
+
+.list li {
+    flex: none;
+}
+
+.patient {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 58px;
+    padding: 0 14px 0 8px;
+    background: var(--white);
+    border: 1.5px solid var(--blue);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: background .15s;
+}
+
+.patient:hover {
+    background: var(--tint);
+}
+
+.avatar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.avatar svg {
+    width: 24px;
+    height: 24px;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.divider {
+    flex: none;
+    width: 1px;
+    height: 38px;
+    margin: 0 14px;
+    background: var(--blue);
+    opacity: .5;
+}
+
+.name {
+    flex: 1;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.chev {
+    flex: none;
+    width: 14px;
+    height: 20px;
+    margin-left: 8px;
+    color: var(--blue);
+}
+
+.empty {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+}
+</style>
+
+<link rel="stylesheet" href="fit.css">
+
+</head>
+
+<body>
+
+<main class="screen">
+
+    <!-- Header -->
+    <header class="header">
+
+        <button class="round" id="backBtn" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.6"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M15 5l-7 7 7 7"/>
+            </svg>
+        </button>
+
+        <h1 class="title">Existing Patient</h1>
+
+        <span></span>
+
+    </header>
+
+    <p class="subtitle">Select a patient from your records</p>
+
+    <!-- Search -->
+    <label class="search">
+        <img src="img/search.png" alt="">
+
+        <input
+            type="search"
+            id="search"
+            placeholder="Search Patient..."
+            autocomplete="off"
+            aria-label="Search patient"
+        >
+    </label>
+
+    <!-- Patient List -->
+    <ul class="list" id="patient-list"></ul>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+}[c]));
+
+let saved = [];
+
+try {
+    saved = JSON.parse(localStorage.getItem('spc_patients') || '[]');
+} catch {}
+
+if (!Array.isArray(saved)) saved = [];
+
+const person = `
+<svg viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4.5 20c.6-3.6 3.6-5.5 7.5-5.5s6.9 1.9 7.5 5.5z"/>
+</svg>`;
+
+const chev = `
+<svg class="chev"
+    viewBox="0 0 14 20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+    <path d="M3 2.5 10.5 10 3 17.5"/>
+</svg>`;
+
+function render() {
+
+    const q = $('search').value.trim().toLowerCase();
+
+    const items = saved.filter(p =>
+        (p.firstName + ' ' + p.lastName)
+        .toLowerCase()
+        .includes(q)
+    );
+
+    $('patient-list').innerHTML = !items.length
+        ? '<li class="empty">No patient found</li>'
+        : items.map(p => `
+            <li>
+                <a class="patient"
+                   href="existing-patient-detail.html?id=${encodeURIComponent(p.id)}">
+
+                    <span class="avatar">
+                        ${p.photo
+                            ? `<img src="${esc(p.photo)}" alt="">`
+                            : person
+                        }
+                    </span>
+
+                    <span class="divider"></span>
+
+                    <span class="name">
+                        ${esc(p.firstName + ' ' + p.lastName)}
+                    </span>
+
+                    ${chev}
+
+                </a>
+            </li>
+        `).join('');
+}
+
+$('search').addEventListener('input', render);
+
+$('backBtn').addEventListener('click', () => {
+    location.href = 'patient.html';
+});
+
+render();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#153461"><link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PillCounter">
+<title>Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="setting.css">
+<link rel="stylesheet" href="fit.css">
+</head><body>
+<main class="screen">
+<div class="topbar">
+<a class="back" href="home-menu.html" aria-label="Back"><svg class="i" viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg></a>
+<h1>Account</h1><p>Manage your profile, linked accounts &amp; security</p>
+</div>
+<div class="stack">
+<section class="card"><button type="button" class="item" id="info"><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.5c1.2-2.2 3.2-3.2 5.8-3.2s4.6 1 5.8 3.2"/></svg></span><span class="txt"><b>Information</b><small>Username, email, phone number, date of birth</small></span><svg class="i chev" viewBox="0 0 18 34"><path d="M3 3 15 17 3 31"/></svg></button></section>
+<section class="card"><button type="button" class="item" id="linked"><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2.5 20c.5-3.4 3.2-5.2 6.5-5.2"/><path d="M15 15h-1.5a2.5 2.5 0 0 0 0 5H15M19 15h1.5a2.5 2.5 0 0 1 0 5H19M15.5 17.5h3.5"/></svg></span><span class="txt"><b>Linked Accounts</b><small>Connect or Disconnect with Google, Facebook, Line</small></span><svg class="i chev" viewBox="0 0 18 34"><path d="M3 3 15 17 3 31"/></svg></button></section>
+<section class="card"><button type="button" class="item" id="password"><span class="ico"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="txt"><b>Password</b><small>Email, password login, passkey</small></span><svg class="i chev" viewBox="0 0 18 34"><path d="M3 3 15 17 3 31"/></svg></button></section>
+<section class="card danger"><button type="button" class="item" id="delete"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></span><span class="txt"><b>Deactivate or delete account</b><small>Permanently delete your account</small></span><svg class="i chev" viewBox="0 0 18 34"><path d="M3 3 15 17 3 31"/></svg></button></section>
+</div>
+<img class="waves" src="img/wave3.png" alt="">
+</main>
+<script>
+const go={info:'information.html',linked:'link-account.html',password:'password.html',delete:'delete-or-deactivate.html'};
+for(const k in go)document.getElementById(k).onclick=()=>{location.href=go[k]};
+</script></body></html>

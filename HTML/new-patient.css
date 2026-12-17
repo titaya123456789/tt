@@ -1,0 +1,301 @@
+/* =================================
+   TYPE SCALE (iOS pt = px)
+   Large 34 | H1 28 | H2 22 | H3 17-20 bold
+   Body 17 | Subhead 15 | Caption 12-13
+================================= */
+
+:root {
+    --fs-large: 34px;
+    --fs-h1: 28px;
+    --fs-h2: 22px;
+    --fs-h3: 20px;
+    --fs-body: 17px;
+    --fs-sub: 15px;
+    --fs-cap: 13px;
+    --navy: #153461;
+    --bg: #e5f7fc;
+}
+
+/* =================================
+   RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--navy);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* =================================
+   MAIN SCREEN (390 x 844)
+================================= */
+
+.newpatient-container {
+    position: relative;
+    flex: 0 0 390px;
+
+    width: 390px;
+    height: 844px;
+
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--bg) 0%, #ffffff 80%);
+    text-align: center;
+    border-radius: 36px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+
+/* หน้าจอมือถือจริง: เต็มจอ ไม่ต้องมีกรอบจำลอง */
+@media (max-width: 430px) {
+    body { display: block; background: var(--bg); }
+    .newpatient-container {
+        width: 100%;
+        min-height: 700px;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* =================================
+   STATUS BAR (จำลองแถบสถานะมือถือ)
+================================= */
+
+.status {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    color: #153461;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.status svg {
+    width: 62px;
+    height: 14px;
+}
+
+
+/* =================================
+   BACK BUTTON
+================================= */
+
+.newpatient-container .back-btn {
+    position: absolute;
+    top: 72px;
+    left: 5px;
+    z-index: 10;            /* อยู่เหนือหัวข้อ เพื่อให้กดได้ */
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =================================
+   HEADING  (H1)
+================================= */
+
+h1 {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    margin: 0;
+
+    font-size: var(--fs-h1);
+    line-height: 40px;
+    font-weight: 700;
+    color: #000;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;   /* หัวข้อกว้างเต็มแถว ห้ามบังปุ่ม Back */
+}
+
+/* =================================
+   PHOTO
+================================= */
+
+.avatar {
+    position: relative;
+
+    width: 145px;
+    height: 145px;
+    margin: 125px auto 0;
+
+    border-radius: 50%;
+    background: #d9d9d9 center / cover no-repeat;
+}
+
+.edit-photo {
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%);
+
+    width: 88px;
+    height: 24px;
+
+    border: none;
+    border-radius: 12px;
+    background: #2a45bb;
+    color: #fff;
+
+    font: 700 var(--fs-cap) "Inter", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.lead {
+    margin-top: 18px;
+    font-size: var(--fs-body);
+    line-height: 22px;
+    color: #000;
+}
+
+/* =================================
+   FORM
+================================= */
+
+#patientForm {
+    margin-top: 27px;
+}
+
+.patient-field {
+    display: flex;
+    align-items: center;
+
+    width: 296px;
+    height: 47px;
+    margin: 0 auto;
+    padding-left: 16px;
+
+    border: 1px solid #2446ba;
+    border-radius: 24px;
+    background: #fff;
+}
+
+.patient-field:nth-child(2) {
+    margin-top: 32px;
+}
+
+.patient-field:nth-child(3) {
+    margin-top: 39px;
+}
+
+.patient-field:focus-within {
+    box-shadow: 0 0 0 2px rgba(36, 70, 186, 0.25);
+}
+
+/* ไอคอน user / age (filter ทำให้เป็นสีดำเหมือนดีไซน์ ถ้าไฟล์เป็นสีดำอยู่แล้วลบบรรทัดนี้ได้) */
+.patient-field img {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    filter: brightness(0);
+}
+
+/* เส้นคั่นระหว่างไอคอนกับช่องกรอก */
+.patient-field .bar {
+    flex: none;
+    width: 1.5px;
+    height: 31px;
+    margin: 0 13px 0 10px;
+    background: #00000028;
+}
+
+/* ช่องกรอก = Body */
+.patient-field input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding-right: 16px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font: 400 var(--fs-body) "Inter", Arial, sans-serif;
+    color: #000;
+}
+
+/* AGE UNIT = Subhead */
+.patient-field .age-unit {
+    flex: none;
+    margin-right: 18px;
+
+    font-size: var(--fs-sub);
+    color: #777;
+    white-space: nowrap;
+}
+
+.patient-field input::placeholder {
+    color: #777;
+}
+
+/* ซ่อนลูกศรขึ้น-ลงของช่องตัวเลข */
+.patient-field input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.patient-field input::-webkit-outer-spin-button,
+.patient-field input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.demo-note {
+    margin-top: 38px;
+    font-size: var(--fs-cap);
+    line-height: 16px;
+    color: #5a6478;
+}
+
+/* =================================
+   SAVE BUTTON  (H3 bold)
+================================= */
+
+.save-button {
+    width: 296px;
+    height: 45px;
+    margin-top: 68px;
+
+    border: none;
+    border-radius: 23px;
+    background: #2446ba;
+    color: #fff;
+
+    font: 700 var(--fs-h3) "Inter", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.save-button:active {
+    transform: scale(0.98);
+}

@@ -1,0 +1,279 @@
+:root {
+    --navy: #153461;
+    --blue: #1e56a0;
+    --bg: #e5f7fc;
+    --white: #ffffff;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* จำลองหน้าจอโทรศัพท์: อยู่กลางจอเบราว์เซอร์ */
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px 0;
+    background: #dde5ec;
+}
+
+/* LOGIN CONTAINER */
+.login-container {
+    flex: 0 0 390px;
+    margin: auto;
+    width: 390px;
+    height: 844px;
+    min-width: 390px;
+    min-height: 844px;
+
+    padding: 65px 35px 100px;
+
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .18);
+
+    background: var(--bg);
+    text-align: center;
+}
+
+/* WAVE (คลื่นด้านล่าง) */
+.login-container::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 68px;
+    background: url("img/wave3.png") no-repeat bottom / 100% 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ให้เนื้อหาอยู่เหนือคลื่น */
+.login-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* LOGO */
+.logo {
+    width: 100px;
+    height: 100px;
+    margin: 25px auto;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* HEADING */
+h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: var(--navy);
+}
+
+.subtitle {
+    font-size: 11px;
+    color: #888;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+/* INPUT */
+.input-group {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 40px;
+    padding: 0 42px 0 14px;
+    border: 1px solid var(--blue);
+    border-radius: 14px;
+    background: var(--white);
+    font-size: 14px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: var(--navy);
+}
+
+/* User Icon */
+.input-icon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* PASSWORD EYE BUTTON */
+.eye-button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.eye-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ซ่อนปุ่มดูรหัสผ่านที่ Edge / Safari ใส่มาให้เอง */
+input[type="password"]::-ms-reveal {
+    display: none !important;
+    width: 0;
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+input[type="password"]::-ms-clear {
+    display: none !important;
+}
+
+input::-webkit-credentials-auto-fill-button {
+    display: none !important;
+}
+
+/* FORGOT PASSWORD */
+.forgot {
+    display: block;
+    text-align: right;
+    font-size: 10px;
+    color: #888;
+    text-decoration: none;
+    margin: 5px 0 15px;
+}
+
+/* LOGIN BUTTON */
+.login-button {
+    width: 100%;
+    height: 42px;
+    background: linear-gradient(90deg, var(--navy), var(--blue));
+    color: var(--white);
+    border: none;
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    filter: brightness(1.12);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+/* DIVIDER (เส้น or) */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 202px;
+    margin: 20px auto 0;
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--blue);
+}
+
+/* SOCIAL LOGIN */
+.social-login {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 15px 0 40px;
+}
+
+.social {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.social img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* SIGN UP */
+.signup-text {
+    font-size: 11px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.signup-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 150px;
+    height: 36px;
+    margin: auto;
+    border: 1px solid var(--blue);
+    border-radius: 20px;
+    color: var(--blue);
+    background: var(--white);
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.signup-button span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 25px;
+}
+
+@media (max-width: 430px) {
+    body { padding: 0; }
+    .login-container { border-radius: 0; box-shadow: none; }
+}

@@ -1,0 +1,13 @@
+/* โหลดเป็นไฟล์สุดท้ายในทุกหน้า: ทำให้พอดีจอมือถือ ไม่เลื่อนทั้งหน้า */
+@media (max-width:430px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{display:block;background:#e5f7fc}
+  .screen{width:100%;height:100dvh;min-height:0;border-radius:0;box-shadow:none;
+    overflow-x:hidden;overflow-y:auto;
+    padding-top:calc(env(safe-area-inset-top) + 12px);
+    padding-bottom:env(safe-area-inset-bottom)}
+  .status{display:none}                       /* แถบเวลาปลอม 9:41 */
+  .waves,.wave{position:fixed;left:0;right:0;bottom:0;width:100%;pointer-events:none}
+  .content{margin-top:clamp(16px,4dvh,60px)}
+  .new-count{bottom:calc(env(safe-area-inset-bottom) + 16px)}
+}

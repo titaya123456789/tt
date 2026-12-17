@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#153461">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PillCounter">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Saved</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-top: #e5f7fc;
+    --bg-bottom: #ffffff;
+    --success: #4cf514;
+    --card: #c6ecf1;
+    --primary: #2b44c0;
+    --navy: #153461;
+    --blue: #1e56a0;
+    --text: #000000;
+    --back: #2b44c0;
+    /* Type scale (iOS pt = px) */
+    --fs-large:34px; --fs-h1:28px; --fs-h2:22px; --fs-h3:20px; --fs-body:17px; --fs-sub:15px; --fs-cap:13px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    font-family: "Inter", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* กรอบหน้าจอมือถือ 390 x 844 */
+  .screen {
+    position: relative;
+    flex: none;
+    width: 390px;
+    height: 844px;
+    padding-top: 44px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+
+  /* หน้าจอมือถือจริง: เต็มจอ ไม่ต้องมีกรอบจำลอง */
+  @media (max-width: 430px) {
+    body { display: block; background: var(--bg-top); }
+    .screen { width: 100%; height: 100vh; min-height: 700px; border-radius: 0; box-shadow: none; }
+  }
+
+  /* แถบสถานะจำลอง */
+  .status { position: absolute; top: 0; left: 0; right: 0; height: 44px; padding: 0 26px; z-index: 5; pointer-events: none;
+            display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .status svg { width: 62px; height: 14px; }
+
+  /* ปุ่มย้อนกลับ */
+  .back {
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      align-self: flex-start;
+      margin: 16px 0 0 18px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      background: none;
+      border: 0;
+      color: var(--back);
+      cursor: pointer;
+      border-radius: 8px;
+    }
+  .back svg { width: 20px; height: 20px; }
+
+  /* ไอคอนเช็คถูก (correct.png) */
+  .check {
+    display: block;
+    width: 145px;
+    height: 145px;
+    margin-top: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    margin-top: 28px;
+    font-size: var(--fs-h1);
+    line-height: 1.25;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.2px;
+  }
+
+  /* การ์ดข้อมูลผู้ป่วย: [รูปโปรไฟล์] [ชื่อ / อายุ] */
+  .info {
+    width: calc(100% - 78px);
+    margin-top: 40px;
+    padding: 16px 19px 16px 16px;
+    background: var(--card);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
+  .info .avatar {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #d9d9d9 center / cover no-repeat;
+    border: 3px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(21, 52, 97, .15);
+  }
+  .info .details { flex: 1; min-width: 0; display: grid; row-gap: 12px; }
+  .info .row { display: flex; gap: 8px; min-height: 24px; align-items: center; }
+  .info .value { font-weight: 400; overflow-wrap: anywhere; }
+
+  /* ปุ่ม Edit (อยู่เหนือปุ่ม Start) */
+  .edit {
+    width: calc(100% - 78px);
+    height: 45px;
+    margin-top: 56px;
+    border: 2px solid var(--blue);
+    border-radius: 23px;
+    background: #ffffff;
+    color: var(--blue);
+    font: 700 var(--fs-h3)/1 "Inter", system-ui, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: filter .15s, transform .1s;
+  }
+  .edit:hover { filter: brightness(.97); }
+  .edit:active { transform: scale(.98); }
+
+  /* ปุ่ม Start */
+  .start {
+    width: calc(100% - 78px);
+    height: 45px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 23px;
+    background: var(--primary);
+    color: #fff;
+    font: 700 var(--fs-h3)/1 "Inter", system-ui, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: filter .15s, transform .1s;
+  }
+  .start:hover { filter: brightness(1.1); }
+  .start:active { transform: scale(.98); }
+
+  .back:focus-visible,
+  .edit:focus-visible,
+  .start:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }
+
+  /* คลื่นด้านล่าง (wave.png) */
+  .waves {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+  <main class="screen" id="screen">
+
+    <div class="status" aria-hidden="true">
+      <span>9:41</span>
+      <svg viewBox="0 0 62 14" fill="currentColor">
+        <rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/>
+        <rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/>
+        <rect x="30" y="1" width="28" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="32" y="3" width="19" height="8" rx="2"/><rect x="59" y="5" width="2" height="4" rx="1"/>
+      </svg>
+    </div>
+
+    <button class="back" aria-label="Back">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.5 3.5 6 10l6.5 6.5"/>
+      </svg>
+    </button>
+
+    <img class="check" src="img/correct.png" alt="Saved successfully">
+
+    <h1>Patient saved!</h1>
+
+    <section class="info" aria-label="Patient information">
+      <div class="avatar" id="patient-photo" role="img" aria-label="Patient photo"></div>
+      <div class="details">
+        <div class="row"><span class="label">Name:</span><span class="value" id="patient-name"></span></div>
+        <div class="row"><span class="label">Age:</span><span class="value" id="patient-age"></span></div>
+      </div>
+    </section>
+
+    <button class="edit" id="editBtn" type="button">Edit</button>
+
+    <button class="start" id="startBtn" type="button">
+      Start
+    </button>
+
+    <img class="waves" src="img/wave3.png" alt="">
+
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem('spc_selected_patient') || 'null'); } catch {}
+
+    if (p) {
+      document.getElementById('patient-name').textContent = `${p.firstName} ${p.lastName}`;
+      document.getElementById('patient-age').textContent  = `${p.age} years`;
+
+      // รูปโปรไฟล์ผู้ป่วย (ถ้าไม่มีรูปจะแสดงวงกลมสีเทา)
+      if (p.photo) {
+        document.getElementById('patient-photo').style.backgroundImage = `url("${p.photo}")`;
+      }
+    }
+
+    document.querySelector('.back').onclick = () => history.back();
+
+    // Edit: กลับไปหน้ากรอกข้อมูล โดยเติมข้อมูลเดิมให้แก้ไข
+    document.getElementById('editBtn').onclick = () => location.href = 'new-patient.html?edit=1';
+
+    // Start: มาจาก Select Mode (มี spc_mode) -> ไปหน้า real time / photo ทันที
+    // (ถ้าไม่มีโหมดด้วยเหตุใดก็ตาม จะมี pop-up ให้เลือกแทนที่จะค้าง)
+    document.getElementById('startBtn').onclick = () =>
+      spcNewCount(document.getElementById('screen'));
+  </script>
+</body>
+</html>
